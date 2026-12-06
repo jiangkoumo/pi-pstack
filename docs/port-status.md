@@ -1,11 +1,12 @@
 # 首批移植记录
 
-本批实现 P1 的单代理子集，后经 P2–P5 及多次上游同步迭代。当前上游统一固定为 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc`，pstack `0.15.48`（最初 P1 基线为 `f713f142`，pstack `0.15.25`）。技能来源作者 Lauren Tan，MIT 声明在 [上游许可](../LICENSES/pstack.txt)。
+本批实现 P1 的单代理子集，后经 P2–P5 及多次上游同步迭代。当前上游统一固定为 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`，pstack `0.15.51`（最初 P1 基线为 `f713f142`，pstack `0.15.25`）。技能来源作者 Lauren Tan，MIT 声明在 [上游许可](../LICENSES/pstack.txt)。
 
 ## 本批范围
 
 - P1 首批范围：11 个技能（`poteto-mode`、`correct`、`tdd` 和八个原则）与三个主流程（调查、缺陷修复、小行为变更）。
-- 当前清单共 63 个技能入口（含 3 个 Benny 入口与 `poteto-mode/worker.md`）、22 个流程、2 个代理合计 87 项，累计归类为 `ported` 82、`substitute` 5、`deferred` 0，依据与归属见 [逐项审计](skill-audit.md)，机器可读结果见 [port-map.json](port-map.json)。`deferred` 已归零；`substitute` 只表示已记录本地替代路线，不代表该入口已实现或运行验收。
+- 当前清单共 64 个技能入口（含 3 个 Benny 入口与 `poteto-mode/worker.md`）、22 个流程、2 个代理合计 88 项，累计归类为 `ported` 83、`substitute` 5、`deferred` 0，依据与归属见 [逐项审计](skill-audit.md)，机器可读结果见 [port-map.json](port-map.json)。`deferred` 已归零；`substitute` 只表示已记录本地替代路线，不代表该入口已实现或运行验收。
+- `0.15.48–0.15.51` 同步（`T1`–`T4`）：重新归档 89 个上游文件（22 个 Lean 4 实现、66 个 Lean 测试/语料、`no-prose`），`statechart` 正文重写并接入 Lean 4 证明编译；新增 `/no-prose` 技能与 `poteto-help` 路由，eval playbook 补预注册、配对对照、确定性评分与跨供应商 judge。Lean 4 执行边界由 Pi 适配层收口：只接受已安装且版本恰为 `v4.34.1` 的 `lean`/`lake`，绝不运行 `mise`/`elan` 或下载器；打包 launcher 改走 `entry.mjs`。逐项结论见 [0.15.51 验收记录](validation-upstream-01551.md)。
 - `0.15.42–0.15.48` 同步（`U44` + `U48`）：同步单文件 `how`/`why`、精简版 `architect`/`reflect`/原则/`poteto-mode`/playbooks、新增 `poteto-mode/worker.md` 与 `reframe`，移除上游已删除的 `orchestrate`、`check-plan` 与 `how`/`why`/`architect`/`reflect` 子参考文件，并将 `statechart` 对齐到 `0.15.48`（`sany-errors`、父状态入边、`janitor.ts`/`kill.ts` 与 Windows/POSIX `entry.mjs` 统一入口）；详情见 [0.15.48 验收记录](validation-upstream-01548.md)。
 - P5 首批：`pause-safely` 已适配为 Pi 本地暂停流程，使用本地补丁与恢复笔记，未授权不提交或推送；见 [P5 Loop 验收](validation-p5-loop.md)。
 - P5 第二批：`autonomous-run` 已适配为 Pi `/loop run` 有界自治流程，使用 `--until` 停止谓词、`--max-turns` 轮次预算与本地迭代证据；未授权不提交或推送；见 [P5 Loop 验收](validation-p5-loop.md)。

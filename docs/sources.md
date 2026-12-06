@@ -15,18 +15,24 @@ X 正文不是上游代码的完整规格；该链接中的统计数据不影响
 | --- | --- |
 | 仓库 | https://github.com/cursor/plugins |
 | 子目录 | pstack/ |
-| 提交 | 9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc |
-| 提交时间 | 2026-11-24T00:41:29Z |
-| 插件版本 | 0.15.48 |
+| 提交 | aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb |
+| 提交时间 | 2026-12-04T02:00:21Z |
+| 插件版本 | 0.15.51 |
 | 作者 | Lauren Tan（@poteto） |
 | 许可 | MIT，Copyright (c) 2026 Lauren Tan |
-| 目录统计 | 63 个技能入口（含 3 个 Benny 入口与 worker.md）、22 个 poteto-mode playbook、2 个代理定义 |
+| 目录统计 | 64 个技能入口（含 3 个 Benny 入口与 worker.md）、22 个 poteto-mode playbook、2 个代理定义 |
 
-[完整目录清单](upstream-inventory.json) 来源于固定提交 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc` 的 git tree（共 87 条 mapped entry）。统计仅说明文件数量，不能证明所有文件已完成兼容性审计。
+[完整目录清单](upstream-inventory.json) 来源于固定提交 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` 的 git tree（共 88 条 mapped entry）。上游 main 在 `0.15.51` 之后还有 `ab87fbc2`，其 pstack 子树与 `aa9d1dfe` 完全相同，因此仍以 `aa9d1dfe` 作为源码基线。统计仅说明文件数量，不能证明所有文件已完成兼容性审计。
+
+## 0.15.51 统一同步
+
+当前 `upstream/pstack/**` 的 605 个归档文件统一固定到 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`（pstack `0.15.51`），三份来源清单的 `sourceOverrides` 保持为空。`docs/upstream-manifest.json` 共 1101 项逐字分发文件（605 份上游归档快照 + 496 份逐字分发的 `skills/` 生成文件）；`skills/statechart/scripts/statechart` 的启动器改为 Pi override（见下），因此不再计入逐字清单（纯 re-pin 时为 1102 项）。`0.15.48–0.15.51` 的变更由 `T1`–`T4` 合入：重新归档 89 个新文件（22 个 Lean 实现、66 个 Lean 测试/语料、1 个 `no-prose` 技能），同步 `statechart` 正文与 Lean 4 执行边界、`/no-prose` 路由、eval 控制项。原文许可与 Lauren Tan 版权保留。逐项结论见 [0.15.51 验收记录](validation-upstream-01551.md)。
+
+`skills/statechart/scripts/statechart` 是唯一不逐字分发的 statechart 脚本：上游 launcher 直接执行 `statechart.ts`，会绕过 Pi 的加载钩子；Pi 保留其 Node/Bun/Deno 版本选择，但改为执行 `adapters/pi/statechart/entry.mjs`；Deno 2.x 的每次运行都由入口以退出码 2 拒绝，回放也不例外。上游原文仍逐字保存在 `upstream/pstack/**`，override 源为 `adapters/pi/overrides/skills/statechart/scripts/statechart.template`。
 
 ## 0.15.48 统一同步（U44 / U48）
 
-当前 `upstream/pstack/**` 的 516 个归档文件统一固定到 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc`（pstack `0.15.48`），三份来源清单的 `sourceOverrides` 保持为空。`docs/upstream-manifest.json` 共 925 项（516 份上游归档快照 + 409 份逐字分发的 `skills/` 生成文件）。其中 `0.15.42–0.15.44` 由 `U44-1`–`U44-4` 合入，`0.15.44–0.15.48` 由 `U48-1`–`U48-4` 合入；原文许可与 Lauren Tan 版权保留。分工与差异见 [0.15.48 同步计划](upstream-update-01548-plan.md)、[0.15.48 验收记录](validation-upstream-01548.md) 与 [0.15.48 差异契约](validation-upstream-01548-delta.json)。
+`upstream/pstack/**` 曾统一固定到 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc`（pstack `0.15.48`，516 个归档文件、925 项 manifest），现由 `0.15.51` 取代。其中 `0.15.42–0.15.44` 由 `U44-1`–`U44-4` 合入，`0.15.44–0.15.48` 由 `U48-1`–`U48-4` 合入；原文许可与 Lauren Tan 版权保留。分工与差异见 [0.15.48 同步计划](upstream-update-01548-plan.md)、[0.15.48 验收记录](validation-upstream-01548.md) 与 [0.15.48 差异契约](validation-upstream-01548-delta.json)。
 
 ## 0.15.36 统一同步（U36）
 
