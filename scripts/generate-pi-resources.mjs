@@ -25,6 +25,10 @@ async function pathInPackage(path, prefix = '') {
   return resolve(root, path);
 }
 const json = async path => JSON.parse(await readFile(await pathInPackage(path), 'utf8'));
+// Body replacements rewrite Cursor host instructions in place. The list is a
+// review gate: a new source needs its own replacements file reviewed, not a
+// copy of another skill's.
+const HOST_REPLACEMENT_SOURCES = ['pstack/skills/no-prose/SKILL.md', 'pstack/skills/statechart/SKILL.md'];
 const map = await json('docs/port-map.json');
 const sources = await json('docs/source-files.json');
 const inventory = await json('docs/upstream-inventory.json');
@@ -172,12 +176,12 @@ for (const entry of [...map.entries, ...prepared, ...native]) {
     const { fields, body: originalBody } = frontmatter(originals.get(entry.source), ['name', 'description', 'disable-model-invocation'], entry.source);
     let body = originalBody;
     if (entry.adaptation.replacements !== undefined) {
-      assert.equal(entry.source, 'pstack/skills/statechart/SKILL.md', 'Body replacements are limited to statechart host instructions');
+      assert(HOST_REPLACEMENT_SOURCES.includes(entry.source), 'Body replacements are limited to reviewed host-instruction sources: ' + entry.source);
       await pathInPackage(entry.adaptation.replacements, 'adapters/pi/');
       const replacements = await json(entry.adaptation.replacements);
       for (const replacement of replacements) {
         assert(replacement.from && replacement.to && replacement.reason, 'Body replacement requires text and a reason');
-        assert(body.includes(replacement.from), 'Stale statechart replacement: ' + replacement.from);
+        assert(body.includes(replacement.from), 'Stale host replacement: ' + replacement.from);
         body = body.replaceAll(replacement.from, replacement.to);
       }
     }

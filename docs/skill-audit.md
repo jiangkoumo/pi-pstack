@@ -38,7 +38,7 @@
 | 技能 create-verification-skill | P5 | 采用自编 Pi 作者流程；本轮由 prove-it-works 的脚本化检查替代 |
 | 技能 how | P3 | investigation 流程已内嵌 how 的输出结构；完整版依赖子代理 |
 | 技能 maintain-verification-skill | P5 | 采用自编 Pi 作者流程；依赖并行源码读取 |
-| 技能 poteto-help | P5 | 已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明；上游归档已更新到 aa9d1dfe（0.15.51），已安装索引中的 /no-prose 与 Lean 4 行待 T3 同步 |
+| 技能 poteto-help | P5 | 已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明；上游归档已更新到 aa9d1dfe（0.15.51），已安装索引中的 /no-prose 行、/correct 对比、/statechart 行与 recipes 的 /reframe、/no-prose 已同步，见 validation-upstream-01551.md |
 | 技能 setup-pstack | P2 | P2 已用 /setup-pstack 扩展命令替代：独立 JSON、实际模型目录与 thinking 校验，不沿用 .mdc；见 validation-p2.md |
 | 技能 show-me-your-work | P5 | principle-prove-it-works 现保留本地证据记录；TSV 决策轨迹依赖会话 transcript |
 | Benny 技能 reproduce-and-fix-issues | P5 | Cursor Benny/Slack/Linear 自动化不在 Pi 范围；本地替代为 Bug fix + 手动 issue 复现 |
@@ -127,7 +127,7 @@
 | 技能 arena | P5 | 已适配为 Pi 候选对比流程：受管 worktree 隔离、只读评审、角色模型，默认不合并或推送 |
 | 技能 interrogate | P5 | 已适配为 Pi 对抗审阅流程：可写独立 worktree adversary 跑复现、角色模型映射、父代理按 Phase F 重跑命令核实发现，不直接改父工作树 |
 | 技能 no-comments | P5 | 已适配为 Pi 注释审阅流程：只读 Comment Sicko、人工核实发现，默认不提交 |
-| 技能 no-prose | P5 | 已按 inherit-body 继承上游 0.15.51 原文并生成 SKILL.md，Pi 路径适配与索引联动归 T3 |
+| 技能 no-prose | P5 | 已继承上游 no-prose 0.15.51 正文，仅按 Pi 宿主路径替换两处 Cursor 目录；已接入 poteto-help 索引与 recipes，见 validation-upstream-01551.md |
 | 技能 reflect | P5 | 已适配为 Pi 会话反思流程：只读当前会话证据、结构化编码，默认不提交 |
 | 技能 swarm | P5 | 已适配为 Pi 并行工作流：覆盖矩阵、受管 worktree、单 writer、原生完成通知，默认不合并 |
 | 技能 why | P5 | 已适配为 Pi 决策溯源流程：本地 git/gh 与可用证据源、显式置信度，默认只读 |

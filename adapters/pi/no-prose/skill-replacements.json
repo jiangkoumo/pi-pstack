@@ -1,0 +1,12 @@
+[
+  {
+    "from": "List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs.",
+    "to": "List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.pi/APPEND_SYSTEM.md`, `.pi/skills/**`, and architecture or spec docs.",
+    "reason": "Pi loads always-on instructions from AGENTS.md/CLAUDE.md and APPEND_SYSTEM.md, and project skills from .pi/skills; .cursor/rules and .cursor/skills do not exist in a Pi project."
+  },
+  {
+    "from": "4. Shrink always-on root files such as `AGENTS.md` and `CLAUDE.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills or path-scoped rules instead of moving them into always-on root files.",
+    "to": "4. Shrink always-on root files such as `AGENTS.md`, `CLAUDE.md`, and `.pi/APPEND_SYSTEM.md` to concise survivors that checks cannot catch. Keep task-specific judgment calls in on-demand skills such as `.pi/skills/<name>/SKILL.md` instead of moving them into always-on root files.",
+    "reason": "Pi has no path-scoped rules: a rule is either always-on context (AGENTS.md, CLAUDE.md, APPEND_SYSTEM.md) or an on-demand skill under .pi/skills."
+  }
+]

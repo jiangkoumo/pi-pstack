@@ -469,17 +469,20 @@
       "disposition": "ported",
       "phase": "P5",
       "destination": "skills/no-prose/SKILL.md",
-      "reason": "已按 inherit-body 继承上游 0.15.51 原文并生成 SKILL.md，Pi 路径适配与索引联动归 T3",
+      "reason": "已继承上游 no-prose 0.15.51 正文，仅按 Pi 宿主路径替换两处 Cursor 目录；已接入 poteto-help 索引与 recipes，见 validation-upstream-01551.md",
       "audit": {
         "sourceRead": true,
-        "relativeLinks": [],
-        "scope": "Byte-verbatim body from pinned 0.15.51 upstream via inherit-body; Pi path adaptation and routing belong to T3"
+        "relativeLinks": [
+          "../poteto-mode/playbooks/eval.md"
+        ],
+        "scope": "inherit-body with reviewed host-instruction replacements (adapters/pi/no-prose/skill-replacements.json); engineering guidance kept byte-verbatim"
       },
       "adaptation": {
         "strategy": "inherit-body",
-        "override": null
+        "override": null,
+        "replacements": "adapters/pi/no-prose/skill-replacements.json"
       },
-      "evidence": "validation-next.md",
+      "evidence": "validation-upstream-01551.md",
       "dependencies": [
         "skills/poteto-mode/playbooks/eval.md"
       ]
@@ -490,7 +493,7 @@
       "disposition": "ported",
       "phase": "P5",
       "destination": "skills/poteto-help/SKILL.md",
-      "reason": "已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明；上游归档已更新到 aa9d1dfe（0.15.51），已安装索引中的 /no-prose 与 Lean 4 行待 T3 同步",
+      "reason": "已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明；上游归档已更新到 aa9d1dfe（0.15.51），已安装索引中的 /no-prose 行、/correct 对比、/statechart 行与 recipes 的 /reframe、/no-prose 已同步，见 validation-upstream-01551.md",
       "audit": {
         "sourceRead": true,
         "relativeLinks": [
