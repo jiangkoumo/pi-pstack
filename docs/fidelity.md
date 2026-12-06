@@ -26,7 +26,7 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 | skills/poteto-help/references/prompting.md | 44 | 42 | 2 | 0 | 0 | 5 | 96% |  |
 | skills/poteto-mode/playbooks/perf-issue.md | 23 | 21 | 1 | 0 | 1 | 36 | 96% |  |
 | skills/poteto-mode/playbooks/babysit.md | 26 | 25 | 0 | 1 | 0 | 38 | 96% |  |
-| skills/statechart/SKILL.md | 139 | 134 | 2 | 3 | 0 | 38 | 96% |  |
+| skills/statechart/SKILL.md | 139 | 134 | 2 | 3 | 0 | 40 | 96% |  |
 | skills/teach/SKILL.md | 62 | 60 | 1 | 1 | 0 | 31 | 97% |  |
 | skills/show-me-your-work/SKILL.md | 66 | 63 | 1 | 1 | 1 | 36 | 97% |  |
 | skills/no-comments/SKILL.md | 36 | 35 | 0 | 1 | 0 | 25 | 97% |  |
