@@ -32,14 +32,18 @@ async function fakeMise() {
 test('generated statechart skill routes executable examples through the Pi entry', async () => {
   const skill = await readFile(resolve(root, 'skills/statechart/SKILL.md'), 'utf8');
   const body = skill.replace(/^---\n[\s\S]*?\n---\n/, '');
+  // The Lean 4 boundary belongs to T2. Until it lands, gate only the TLA+ examples
+  // so the re-pin does not silently adapt or drop the upstream Lean 4 section.
+  const tla = body.slice(0, body.indexOf('### Lean 4 proofs'));
+  assert.ok(body.includes('### Lean 4 proofs'), 'the upstream Lean 4 section must be preserved until T2 adapts it');
   assert.ok(!body.includes('`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript.'),
     'generated guidance must not tell agents to run the raw TypeScript compiler');
-  assert.doesNotMatch(body, /<skill dir>\/scripts\/statechart(?:\.ts)?/,
+  assert.doesNotMatch(tla, /<skill dir>\/scripts\/statechart(?:\.ts)?/,
     'generated guidance must not tell agents to run upstream scripts directly');
   assert.doesNotMatch(body, /`scripts\/statechart` is a POSIX shell script/,
     'generated guidance must not advertise the upstream POSIX shell launcher');
 
-  const shellBlocks = [...body.matchAll(/^```(?:sh|bash|shell|zsh|console)[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)];
+  const shellBlocks = [...tla.matchAll(/^```(?:sh|bash|shell|zsh|console)[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)];
   assert.ok(shellBlocks.length > 0, 'the skill must include an executable shell example');
   const commands = shellBlocks.flatMap(([, block]) => block.split('\n'))
     .map(line => line.trim()).filter(line => line && !line.startsWith('#')).join('\n');

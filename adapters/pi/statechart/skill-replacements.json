@@ -5,12 +5,12 @@
     "reason": "Route command through the Pi boundary, which never installs TLC automatically."
   },
   {
-    "from": "`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript. `scripts/statechart` is a POSIX shell script that picks one. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.",
-    "to": "The Pi entry runs the TypeScript compiler with the package's supported Node version on both POSIX and Windows; always use `node <package>/adapters/pi/statechart/entry.mjs` and never run the upstream compiler or launcher directly.",
+    "from": "`scripts/statechart` runs `scripts/statechart.ts` with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later. The first positional argument picks TLA+ or Lean 4 mode. `--out DIR` must be new or empty in both modes.",
+    "to": "The Pi entry runs the TypeScript compiler with the package's supported Node version on both POSIX and Windows; always use `node <package>/adapters/pi/statechart/entry.mjs` and never run the upstream compiler or launcher directly. The first positional argument picks TLA+ or Lean 4 mode. `--out DIR` must be new or empty in both modes.",
     "reason": "The raw upstream script or launcher can automatically install tools through mise; Pi must run through entry.mjs on every platform so the entry hook enforces the no-install boundary."
   },
   {
-    "from": "The first run installs TLC and Java with mise and needs the network.",
+    "from": "The first TLA+ run installs TLC and Java with mise and needs network access.",
     "to": "Set TLA2TOOLS (or TLA2TOOLS_JAR) and JAVA to the already-installed TLC jar and Java binary. Pi does not automatically install mise, TLC, or Java.",
     "reason": "The upstream automatic mise installation policy does not apply to Pi."
   }

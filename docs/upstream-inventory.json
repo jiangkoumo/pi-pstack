@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/cursor/plugins",
-  "commit": "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
-  "pluginVersion": "0.15.48",
-  "recordedAt": "2026-11-24T08:43:44Z",
+  "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "pluginVersion": "0.15.51",
+  "recordedAt": "2026-12-06T10:52:47Z",
   "treeTruncated": false,
   "skills": [
     "pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
@@ -27,6 +27,7 @@
     "pstack/skills/maintain-verification-skill/SKILL.md",
     "pstack/skills/make-bot-ui/SKILL.md",
     "pstack/skills/no-comments/SKILL.md",
+    "pstack/skills/no-prose/SKILL.md",
     "pstack/skills/poteto-help/SKILL.md",
     "pstack/skills/poteto-mode/SKILL.md",
     "pstack/skills/poteto-mode/worker.md",
