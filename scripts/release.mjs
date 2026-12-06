@@ -44,8 +44,10 @@ Examples:
   npm run release -- patch --push       # also push the commit and tag to origin
   npm run release -- patch --publish    # also publish to npm (implies --push)
 
---publish publishes the version in package.json. It requires npm authentication
-(npm login locally, or NPM_TOKEN in CI) and a clean, fully gated working tree.`);
+--publish publishes the version in package.json. It requires local npm
+authentication (npm login) and a clean, fully gated working tree. Pushing the tag
+without --publish publishes through CI trusted publishing (OIDC); CI needs no
+NPM_TOKEN.`);
 }
 
 function run(command, commandArgs, options = {}) {

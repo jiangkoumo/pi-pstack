@@ -4,9 +4,17 @@ on:
   push:
     tags:
       - "v*"
+  # Publish an already-pushed release tag without moving or recreating it, for
+  # example when the tag was pushed before the publish workflow was fixed.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish, for example v0.4.1"
+        required: true
+        type: string
 
 concurrency:
-  group: npm-publish-${{ github.ref }}
+  group: npm-publish-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -19,6 +27,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
@@ -34,23 +44,30 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-          registry-url: "https://registry.npmjs.org"
 
       - name: Install OIDC-capable npm
-        run: npm install --global npm@11.5.1
+        run: npm install --global npm@11.21.3
 
       - name: Install dependencies
         run: npm ci --include=dev
 
       - name: Verify tag matches package.json
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           VERSION="$(node -e "process.stdout.write(JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version)")"
-          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match package version v$VERSION"
+          if [ "v$VERSION" != "$RELEASE_TAG" ]; then
+            echo "::error::Tag $RELEASE_TAG does not match package version v$VERSION"
+            exit 1
+          fi
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null; then
+            echo "::error::Tag $RELEASE_TAG does not exist on origin"
             exit 1
           fi
           node -e "const p = JSON.parse(require('fs').readFileSync('package.json', 'utf8')); if (p.private) { console.error('::error::package.json is marked private'); process.exit(1); }"
@@ -68,6 +85,11 @@ jobs:
           timeout 60s node scripts/check-pi-discovery.mjs
           timeout 60s node scripts/check-pi-commands.mjs
 
+      # Trusted publishing (OIDC): no NPM_TOKEN. npm exchanges the job's GitHub
+      # OIDC token for a short-lived publish token that must match the trusted
+      # publisher configured on npmjs.com, and adds provenance automatically.
+      # Never point npm at a .npmrc here; a userconfig or NODE_AUTH_TOKEN would
+      # take precedence over the OIDC exchange.
       - name: Publish to npm
         run: |
           NAME="$(node -e "process.stdout.write(JSON.parse(require('fs').readFileSync('package.json', 'utf8')).name)")"
@@ -77,9 +99,7 @@ jobs:
             exit 0
           fi
           if [[ "$VERSION" == *-* ]]; then
-            npm publish --provenance --access public --tag next
+            npm publish --access public --tag next
           else
-            npm publish --provenance --access public
+            npm publish --access public
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

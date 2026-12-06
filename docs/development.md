@@ -22,7 +22,15 @@
 
 ## 发布
 
-发布由 tag 驱动：推送 `v*` tag 后，`.github/workflows/publish.yml` 校验 tag 与 `package.json` 版本一致，运行 `npm test`、`npm run check:generate` 和 `npm run check:fidelity -- --record-overall`（仅卡单文件 70% 阈值，整体值仍打印记录，原因与现状见 [0.15.51 验收记录](validation-upstream-01551.md)），再发布 npm。0.3.2 的发布目标是由 CI 完成；可信发布者配置与实际结果记录在 [集成验收](validation-032-release.md)。
+发布由 tag 驱动：推送 `v*` tag 后，`.github/workflows/publish.yml` 校验 tag 与 `package.json` 版本一致，运行 `npm test`、`npm run check:generate` 和 `npm run check:fidelity -- --record-overall`（仅卡单文件 70% 阈值，整体值仍打印记录，原因与现状见 [0.15.51 验收记录](validation-upstream-01551.md)），再发布 npm。发布使用 npm Trusted Publishing（OIDC），不需要 `NPM_TOKEN`：npmjs.com 上该包的 Trusted Publisher 设为 GitHub Actions、`jiangkoumo/pi-pstack`、`publish.yml`、environment 留空，并允许 `npm publish`；provenance 由 npm 自动生成。
+
+已推送的 tag 若没有发布成功（例如发布工作流后来才改好），用 `workflow_dispatch` 指定该 tag 重发，不移动 tag：
+
+```bash
+gh workflow run publish.yml -f tag=v0.4.1
+```
+
+0.3.2 的发布目标是由 CI 完成；可信发布者配置与实际结果记录在 [集成验收](validation-032-release.md)。
 
 本地一键发布：
 
@@ -33,4 +41,4 @@ npm run release -- patch --push      # 再 push commit 与 tag
 npm run release -- patch --publish   # npm publish 并 push commit 与 tag（需先 npm login）
 ```
 
-`--publish` 隐含 `--push`；脚本默认只接受 `main` 分支、要求工作区干净，并在任何写入前跑完门禁。支持 `patch` / `minor` / `major`。CI 发布前需在仓库 Settings → Secrets 配置 `NPM_TOKEN`；预发布版本会自动使用 `next` tag。本地 `--publish` 后 tag 仍会触发 workflow；workflow 会检查该版本是否已存在于 npm，已发布则跳过，避免重复发布。
+`--publish` 隐含 `--push`；脚本默认只接受 `main` 分支、要求工作区干净，并在任何写入前跑完门禁。支持 `patch` / `minor` / `major`。CI 发布通过 Trusted Publishing（OIDC）完成，不需要在仓库配置 `NPM_TOKEN`；本地 `--publish` 仍需先 `npm login`。预发布版本会自动使用 `next` tag。本地 `--publish` 后 tag 仍会触发 workflow；workflow 会检查该版本是否已存在于 npm，已发布则跳过，避免重复发布。

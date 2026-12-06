@@ -11,6 +11,7 @@ Changes to the Pi adaptation are recorded here. Upstream pstack remains pinned t
 - Follow `0.15.51`'s eval controls in the Pi `poteto-mode` eval playbook: preregistration, paired control and negative-control tasks, ablation, deterministic checks before a cross-vendor judge, `k >= 2` trials with spread or `pass^k`, order-swapped pairwise judging with verbosity-bias checks, transcript adherence and contamination audits, intention-to-treat reporting, and blinded baseline pairs. Pi keeps the role-seat contract and does not introduce the Cursor slug `claude-opus-5-5-medium-fast`.
 - Record the Lean 4 decision in [integration-decisions.md](docs/integration-decisions.md): Lean 4 mode is in, the toolchain is operator-installed only, and the launcher is a reviewed Pi override.
 - Refresh [fidelity.md](docs/fidelity.md). Overall fidelity stays below the 94% gate because two `substitute` entries (`make-bot-ui`, `setup-pstack`) remain in the denominator with no ported Markdown; the threshold and allowlist are unchanged.
+- Publish through npm Trusted Publishing (OIDC) instead of the rejected `NPM_TOKEN` secret: the publish workflow drops `NODE_AUTH_TOKEN` and `--provenance` (OIDC supplies provenance), and gains a `workflow_dispatch` tag input so an already-pushed release tag can be published without moving it.
 
 ## 0.4.0
 
