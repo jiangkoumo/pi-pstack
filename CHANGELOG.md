@@ -2,7 +2,7 @@
 
 Changes to the Pi adaptation are recorded here. Upstream pstack remains pinned to the revision documented in [sources](docs/sources.md).
 
-## Unreleased
+## 0.4.1
 
 - Sync the unified upstream snapshot from `0.15.48` (`9e278fe4`) to `0.15.51` (`aa9d1dfe`): archive `605` files, re-pin the source lists, and update the LF-normalized sha256 manifest to `1101` verbatim files. Record per-task results in [the 0.15.51 validation record](docs/validation-upstream-01551.md).
 - Add `/skill:no-prose` (`skills/no-prose/SKILL.md`, body inherited verbatim via `inherit-body` with two reviewed host-path replacements), and route it from `poteto-help`'s skill table and `recipes.md`. Add the missing `/reframe` recipe.
