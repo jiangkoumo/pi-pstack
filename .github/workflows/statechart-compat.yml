@@ -9,6 +9,7 @@ on:
     paths:
       - "skills/statechart/**"
       - "adapters/pi/statechart/**"
+      - "adapters/pi/overrides/skills/statechart/**"
       - "scripts/statechart-*.test.mjs"
       - "scripts/check-statechart-png.mjs"
       - "scripts/fixtures/statechart-sync/**"

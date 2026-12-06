@@ -145,3 +145,46 @@ PI_CODING_AGENT_DIR="$PWD/scripts/fixtures/subagents/user" node scripts/check-su
 3. **`reframe`（`2dd5c0cc`、`9e278fe4`，0.15.47–0.15.48）**：
    - 上游新增纯 prompt 技能 `pstack/skills/reframe/SKILL.md`（自带 `disable-model-invocation: true`，无 Cursor 专有工具/路径/模型引用）并在 `poteto-help` 的技能选择表加入 `/reframe`。
    - **Pi 处置（`inherit-body` + 路由表联动）**：在 `docs/port-map.json` 以 `disposition: "ported"`、`strategy: "inherit-body"` 生成 `skills/reframe/SKILL.md`（不新建冗余 override 模板，也不新增扩展命令，通过 `/skill:reframe` 显式调用），并在 `adapters/pi/overrides/skills/poteto-help/SKILL.md.template` 技能选择表加入 `/reframe` 链接；相关记录见 [0.15.48 验收记录](validation-upstream-01548.md)。
+
+## 0.15.49 statechart Lean 4 的 Pi 执行边界
+
+上游 `4d5593ed`（0.15.49）为 `/statechart` 加入 Lean 4 证明编译，`eb55343a`（0.15.50）重写 `statechart` 正文，`aa9d1dfe`（0.15.51）是当前固定点。上游 Lean 算法、`scripts/lean/**`、测试与 `lean-corpus/**` 按原样归档并逐字分发；Pi 只新增执行边界，不改变证明分析、退出码或图表语义。
+
+### 决定：Lean 4 模式纳入
+
+Lean 4 模式进入本包。理由：它属于上游 `/statechart` 的既有能力，用户已要求按上游原样跟进，且不需要 Pi 增加新的宿主依赖；工具链缺失时命令会明确失败，不影响 TLA+ 模式或其余技能。
+
+### 决定：Pi 只使用已安装的 Lean v4.34.1，绝不触发安装
+
+上游 `scripts/lean/run.ts` 的解析顺序是 `LEAN_SYSROOT` → `PATH` 上的 `lean`/`lake` → `mise` 的 `http:lean[...]@4.34.1`（必要时 `mise install` 下载）。后两条都可能触发安装：`mise` 是显式下载，`PATH` 上的裸名字在 elan 下是代理，会按 `lean-toolchain` 选择并下载缺失的工具链。因此 Pi 替换整个 `resolveToolchain`，不执行上游这套解析：
+
+- 解析顺序：`LEAN_SYSROOT` → `PATH` 上真实存在的 `lean`/`lake` 文件 → elan 已安装的 `$ELAN_HOME/toolchains/leanprover--lean4---v4.34.1/bin`。三条路径都执行绝对路径，`lean --version` 与 `lake --version` 都必须报告 `v4.34.1`；只有 lean 匹配而 lake 不匹配也以退出码 2 停止，不进入提取。
+- 绝不按裸名字运行 `lean` 或 `lake`。elan 代理按真实路径位于 elan bin 目录、同目录存在 `elan` 可执行文件或符号链接指向 elan 来识别，识别到就跳过；只读取 elan 的 `toolchains/` 目录找已安装工具链，不运行 `elan`、`lean` 或 `lake` 去探测。`LEAN_SYSROOT` 也先做同一代理检查：`LEAN_SYSROOT=$HOME/.elan` 这种自然写法指向的仍是代理，直接以退出码 2 拒绝，不会探测。
+- 缺失、版本不符、`LEAN_SYSROOT` 缺 `bin/lean` 或 `bin/lake`、或只找到 elan 代理时，命令以退出码 2 停止，不写输出目录，也不调用任何可能下载的二进制。
+- 绝不运行 `mise`、`elan`、裸 `lean`/`lake` 或任何下载器；提示只说明由操作者自行安装，并给出 `LEAN_SYSROOT` 或真实 bin 目录两条安全路径。
+- `lean-toolchain` 仍按上游规则只接受 `v4.34.1`；没有 `lean-toolchain` 的独立 `.lean` 文件同样要求已安装的 v4.34.1 工具链。
+
+实现方式与 TLC 边界一致：`adapters/pi/statechart/patch.mjs` 定义唯一的补丁文本，在加载 `lean/run.ts` 时用 `lake-tools.mjs` 的 `findLean()` 替换整个 `resolveToolchain`。替换后断言源码不含 `file: "mise"`、`file: "lean"`、`file: "lake"`，且仍调用 `findLean`；锚点不匹配即抛错拒绝执行（fail-closed）。Node 由 `hook.mjs` 的 `module.registerHooks` 应用补丁，Bun 1.4 没有 `registerHooks`，由 `bun-plugin.mjs` 的 `Bun.plugin` 应用同一份补丁；入口按运行时选择注册方式，并把 `--import`/`--preload` 带进 detached worker。Deno 的 `registerHooks` 会接受 hook 但不改写加载的源码，因此 Deno 上的任何运行（包括设置 `STATECHART_LEAN_REPLAY`）都以退出码 2 拒绝，而不是退回上游 mise。launcher 的 Deno 分支不再传 `--import`：该参数在 Deno 2.4 前不存在，2.8.0–2.8.2 从 `--import` 注册 hook 会死锁；入口不静态导入 hook，所以每个 Deno 2.x 都能到达拒绝。
+
+### 决定：打包 launcher 是 Pi override（manifest 1101）
+
+上游 `skills/statechart/scripts/statechart` 启动器直接执行 `statechart.ts`，会绕过加载钩子，因此它不能逐字分发。Pi 把它改为显式 override：源文件是 `adapters/pi/overrides/skills/statechart/scripts/statechart.template`，保留上游的 Node/Bun/Deno 版本选择与参数传递，只把最终执行的脚本换成 `adapters/pi/statechart/entry.mjs`；Deno 分支不传 `--import`，每次运行都由入口以退出码 2 拒绝，回放也不例外。上游原文仍逐字保存在 `upstream/pstack/**`。这一条使 `upstream-manifest.json` 的逐字分发项从纯 re-pin 的 1102 降为 1101（605 份归档 + 496 份逐字 `skills/` 文件），不是漏项。
+
+### 决定：Lean 测试门禁跟随上游
+
+上游 `.github/workflows/validate-plugins.yml` 以 `test/*.test.ts` 选择 Lean 套件。Pi 的 `scripts/run-checks.mjs` 跟随同一选择：
+
+| 套件 | 依赖 | 处理 |
+| --- | --- | --- |
+| `lean-cli.test.ts` | `STATECHART_LEAN_REPLAY` 语料 | 注册全部用例，含上游 POSIX launcher 用例（打包 launcher 改为分发 `entry.mjs`，用例按 Pi 入口断言） |
+| `lean-deps`、`lean-steps`、`lean-view`、`lean-attribute` | 纯 TS | 注册 |
+| `lean-live.test.ts` | 真实 Lean（`LEAN_SYSROOT`） | 注册；无 `LEAN_SYSROOT` 时按上游行为跳过 |
+| `lean-render.test.ts` | 向用户缓存安装 Pele 1.9.0、mermaid 11.16.0 与 jsdom | 注册，按上游行为运行；首次运行需要网络 |
+
+`fast-check` 是上游 `skills/statechart/scripts/package.json` 已声明的测试依赖（`4.5.3`），`lean-attribute` 与 `lean-render` 直接导入。Pi 在根 `devDependencies` 固定同一版本，保证干净 clone 的 `npm ci` 能跑注册套件；不改变上游包清单。
+
+`STATECHART_LEAN_REPLAY` 只证明编译器对固定 facts 的输出，不证明操作者的 Lean 源码；需要真实证明时必须以 Lean v4.34.1 实际展开源码。相关验收记录见 [Lean 4 执行边界验收](validation-statechart-lean.md) 与 0.15.51 验收记录。
+
+### 决定：不引入 `claude-opus-5-5-medium-fast`
+
+上游 eval 流程为只做派发/轮询/打包的代理指定 Cursor 模型 slug `claude-opus-5-5-medium-fast`。Pi 不抄 Cursor slug，沿用角色席位：该代理使用 `/setup-pstack` 配置的席位，并以低 thinking 级别运行；模板明确禁止为派发型代理硬编码 Cursor slug。这与既有「模型必须来自实际可用列表、不硬编码上游 Cursor 模型」的规则一致。

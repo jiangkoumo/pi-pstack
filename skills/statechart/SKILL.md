@@ -28,7 +28,7 @@ Set TLA2TOOLS (or TLA2TOOLS_JAR) and JAVA to the already-installed TLC jar and J
 Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`:
 
 ```sh
-<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+node <package>/adapters/pi/statechart/entry.mjs FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
 ```
 
 - `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and non-theorem definitions exit 2.
@@ -36,7 +36,7 @@ Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` fil
 - `--view FILE` applies a plain-English view module to `lemmas.mmd` and `proof.mmd`.
 - `--tactics` shows raw Lean tactic lines inside `proof.mmd` boxes.
 - `--config` applies only to TLA+ specs and exits 2 on `.lean` inputs.
-- Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.
+- Toolchain lookup uses `LEAN_SYSROOT`, a real `lean` and `lake` on `PATH`, or elan's installed `toolchains/leanprover--lean4---v4.34.1/bin`. Pi never runs a bare `lean`/`lake` from `PATH` (elan's proxies may download), never runs `mise`, and never installs Lean. Every resolved binary must report `v4.34.1`. Any other pin or version, or a missing toolchain, exits 2.
 - Runs on a Lake package call `lake setup-file` in place. `lake setup-file` writes the gitignored `.lake/` folder and may create `lake-manifest.json` when the package has none. Copy the Lake package into a temporary folder first so `.lake/` stays out of your checkout.
 
 ## TLA+ workflow
@@ -142,12 +142,16 @@ When a TLA+ model describes code, replay each bug path against the real code as 
 
 Adapted from Lauren Tan's pstack, MIT. The body above comes from cursor/plugins@aa9d1dfe (v0.15.51), with Pi entry and installation instructions replaced by the generation adapter.
 
-The chart entry is `node <package>/adapters/pi/statechart/entry.mjs SPEC.tla [--config FILE] [--view FILE] [--out DIR]`. In help output, `statechart` always means `node <package>/adapters/pi/statechart/entry.mjs`. The help’s automatic TLC/Java installation instructions describe upstream behavior; follow the Pi installation policy in this skill. It keeps the upstream scripts unchanged and applies only the Pi execution boundary. Run it from the parent shell. Set `TLA2TOOLS` (or `TLA2TOOLS_JAR`) to the same absolute `tla2tools.jar` the operator declared for `verification_exec`, and `JAVA` to the Java binary. This package bundles no Java, TLC, or mise, and never installs them; when they are missing, report the installation hint and stop.
+The entry is `node <package>/adapters/pi/statechart/entry.mjs`. In TLA+ mode it takes `SPEC.tla [--config FILE] [--view FILE] [--out DIR]`; in Lean 4 mode it takes `FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]`. In help output, `statechart` always means `node <package>/adapters/pi/statechart/entry.mjs`. The Pi help names only the environment variables to set; it never prints installer commands. The package keeps the upstream compiler scripts unchanged and applies only the Pi execution boundary; the one exception is the `scripts/statechart` launcher, which still picks Node, Bun, or Deno but dispatches to the Pi entry instead of the compiler. Run it from the parent shell.
 
-`verification_exec` with `{"command":"tlc","spec":"<repo>/Spec.tla","config":"<repo>/Spec.cfg","options":["-cleanup","-noGenerateSpecTE","-noGenerateSpecTEBin"]}` remains the restricted TLC entry. It runs one TLC invocation, resolves repository paths, and writes private scratch only, so it cannot draw a chart. Keep chart runs in the parent shell and never report them as `verification_exec` runs.
+For TLA+, set `TLA2TOOLS` (or `TLA2TOOLS_JAR`) to the same absolute `tla2tools.jar` the operator declared for `verification_exec`, and `JAVA` to the Java binary. For Lean 4, point `LEAN_SYSROOT` at an installed Lean v4.34.1, or put its real `bin` directory on `PATH`; both `lean` and `lake` must report exactly `v4.34.1`, and the command exits 2 when the toolchain is missing or differs. Pi never runs a bare `lean`/`lake` from `PATH`, because elan's proxies download a missing toolchain when invoked; it reads elan's installed `toolchains/` directory instead. This package bundles no Java, TLC, Lean, or mise, and never installs them. It never runs `mise install`, `elan`, or any other downloader; when a tool is missing, report the installation hint and stop.
 
-SVG rendering uses Pele 1.9.0, following `references/render.md` to produce themeable SVG next to `chart.mmd`. Those packages are not bundled in this npm package. If Pele is unavailable or fails, keep `chart.mmd`, `report.md`, and `tlc.out`, and show the Mermaid text and error to the user.
+`verification_exec` with `{"command":"tlc","spec":"<repo>/Spec.tla","config":"<repo>/Spec.cfg","options":["-cleanup","-noGenerateSpecTE","-noGenerateSpecTEBin"]}` remains the restricted TLC entry. It runs one TLC invocation, resolves repository paths, and writes private scratch only, so it cannot draw a chart. Keep chart runs in the parent shell and never report them as `verification_exec` runs. No restricted entry exists for Lean; run Lean charts in the parent shell.
+
+SVG rendering uses Pele 1.9.0, following `references/render.md` to produce themeable SVG next to `chart.mmd`, `lemmas.mmd`, or `proof.mmd`. Those packages are not bundled in this npm package. If Pele is unavailable or fails, keep the Mermaid files and `report.md` (plus `tlc.out` for TLA+ and `facts.json` for Lean), and show the Mermaid text and error to the user.
 
 A chart from a run that never executed TLC proves nothing. When TLC is unavailable, say `未做形式化验证，原因是缺少 TLC`, test the real code with generated inputs, and never report fixture or generated tests as a formal pass.
+
+For Lean 4, show `lemmas.mmd` first and `proof.mmd` as an optional drill-down. Exit 1 is an audit finding, not a clean proof: `sorry`, a failing step in the target theorem, an open goal, unchecked native computation, or a custom axiom. A replay run (`STATECHART_LEAN_REPLAY`) only proves the compiler against a fixed fact set; it never proves the operator's Lean source, and it is not a substitute for elaborating that source with Lean v4.34.1.
 
 Use read for contents, ls for directories, fffind/ffgrep when available and find/grep otherwise, edit/write for authorized changes, and codemode to batch independent reads. Bash is for execution and Git with an explicit working directory, never a substitute file reader or searcher. Loading this skill grants no permission to commit, push, merge, deploy, delete, or send messages.

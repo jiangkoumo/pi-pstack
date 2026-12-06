@@ -1,0 +1,44 @@
+#!/bin/sh
+# Pi packaging of upstream's launcher. It keeps upstream's runtime selection and
+# argument passing, but dispatches through the Pi entry so the fail-closed patches
+# that refuse automatic TLC/Java/Lean installation are always registered. Upstream's
+# launcher runs statechart.ts directly, which bypasses that boundary.
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+dir=$(dirname "$self")
+entry=$dir/../../../adapters/pi/statechart/entry.mjs
+hook=$dir/../../../adapters/pi/statechart/hook.mjs
+bunPlugin=$dir/../../../adapters/pi/statechart/bun-plugin.mjs
+version() {
+  command -v "$1" >/dev/null || { echo 0; return; }
+  "$1" --version 2>/dev/null | sed -n '1s/[^0-9]*\([0-9]*\)\.\([0-9]*\)\.\([0-9]*\).*/\1 \2 \3/p' | {
+    read -r major minor patch
+    echo $((${major:-0} * 1000000 + ${minor:-0} * 1000 + ${patch:-0}))
+  }
+}
+node=$(version node)
+if [ "$node" -ge 23006000 ] || { [ "$node" -ge 22018000 ] && [ "$node" -lt 23000000 ]; }; then
+  # Node's module.registerHooks applies the patches, and --import repeats it in the worker.
+  exec node --disable-warning=ExperimentalWarning --import "$hook" "$entry" "$@"
+fi
+if [ "$(version bun)" -ge 1001005 ]; then
+  # Bun has no module.registerHooks; the plugin provides the same patches, and
+  # process.execArgv carries --preload into the detached worker.
+  exec bun --preload "$bunPlugin" "$entry" "$@"
+fi
+if [ "$(version deno)" -ge 2000000 ]; then
+  # Deno's registerHooks does not rewrite loaded sources, so it cannot hold the
+  # boundary. The entry refuses Lean/TLC runs on Deno instead of silently running
+  # upstream's mise fallback. No --import here: it does not exist before Deno 2.4,
+  # and on 2.8.0-2.8.2 registering hooks from it deadlocks. The entry does not
+  # statically import the hook, so every Deno 2.x reaches the refusal.
+  exec deno run --quiet --no-prompt --allow-read --allow-write --allow-run --allow-env "$entry" "$@"
+fi
+echo "statechart needs Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later." >&2
+exit 127

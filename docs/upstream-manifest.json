@@ -51,7 +51,6 @@
     "skills/statechart/scripts/passes/regions.ts": "d740ebfdbb5ec7b4984412a635a596b43af7a77b8bcb49a1463c8afa75299f72",
     "skills/statechart/scripts/pipeline.ts": "8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543",
     "skills/statechart/scripts/run.ts": "fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7",
-    "skills/statechart/scripts/statechart": "aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13",
     "skills/statechart/scripts/statechart.ts": "52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6",
     "skills/statechart/scripts/test/ConfigOracle.java": "4f3367314f0fc34e39777d40dd31f96451985b77834fd0e925716aa3b169a021",
     "skills/statechart/scripts/test/chart.test.ts": "e5c4bb0dcb9bcb570066d427ee768b2eb01aea87aa3bd9136c8e92459f513ae4",

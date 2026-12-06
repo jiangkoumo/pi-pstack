@@ -13,5 +13,15 @@
     "from": "The first TLA+ run installs TLC and Java with mise and needs network access.",
     "to": "Set TLA2TOOLS (or TLA2TOOLS_JAR) and JAVA to the already-installed TLC jar and Java binary. Pi does not automatically install mise, TLC, or Java.",
     "reason": "The upstream automatic mise installation policy does not apply to Pi."
+  },
+  {
+    "from": "<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]",
+    "to": "node <package>/adapters/pi/statechart/entry.mjs FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]",
+    "reason": "Route the Lean 4 command through the Pi boundary, which refuses to install Lean or mise."
+  },
+  {
+    "from": "Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.",
+    "to": "Toolchain lookup uses `LEAN_SYSROOT`, a real `lean` and `lake` on `PATH`, or elan's installed `toolchains/leanprover--lean4---v4.34.1/bin`. Pi never runs a bare `lean`/`lake` from `PATH` (elan's proxies may download), never runs `mise`, and never installs Lean. Every resolved binary must report `v4.34.1`. Any other pin or version, or a missing toolchain, exits 2.",
+    "reason": "The upstream mise download policy does not apply to Pi, and elan PATH proxies download a missing toolchain when invoked; the resolver and the skill must both say so."
   }
 ]

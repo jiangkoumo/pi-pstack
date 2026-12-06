@@ -2350,8 +2350,8 @@
       "destination": "skills/statechart/scripts/statechart",
       "status": "accepted",
       "adaptation": {
-        "strategy": "verbatim",
-        "override": null
+        "strategy": "override",
+        "override": "adapters/pi/overrides/skills/statechart/scripts/statechart.template"
       },
       "dependencies": []
     },
