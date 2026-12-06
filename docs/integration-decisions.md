@@ -183,7 +183,7 @@ Lean 4 模式进入本包。理由：它属于上游 `/statechart` 的既有能�
 
 `fast-check` 是上游 `skills/statechart/scripts/package.json` 已声明的测试依赖（`4.5.3`），`lean-attribute` 与 `lean-render` 直接导入。Pi 在根 `devDependencies` 固定同一版本，保证干净 clone 的 `npm ci` 能跑注册套件；不改变上游包清单。
 
-`STATECHART_LEAN_REPLAY` 只证明编译器对固定 facts 的输出，不证明操作者的 Lean 源码；需要真实证明时必须以 Lean v4.34.1 实际展开源码。相关验收记录见 [Lean 4 执行边界验收](validation-statechart-lean.md) 与 0.15.51 验收记录。
+`STATECHART_LEAN_REPLAY` 只证明编译器对固定 facts 的输出，不证明操作者的 Lean 源码；需要真实证明时必须以 Lean v4.34.1 实际展开源码。相关验收记录见 [Lean 4 执行边界验收](validation-statechart-lean.md) 与 [0.15.51 验收记录](validation-upstream-01551.md)。
 
 ### 决定：不引入 `claude-opus-5-5-medium-fast`
 

@@ -2,6 +2,16 @@
 
 Changes to the Pi adaptation are recorded here. Upstream pstack remains pinned to the revision documented in [sources](docs/sources.md).
 
+## Unreleased
+
+- Sync the unified upstream snapshot from `0.15.48` (`9e278fe4`) to `0.15.51` (`aa9d1dfe`): archive `605` files, re-pin the source lists, and update the LF-normalized sha256 manifest to `1101` verbatim files. Record per-task results in [the 0.15.51 validation record](docs/validation-upstream-01551.md).
+- Add `/skill:no-prose` (`skills/no-prose/SKILL.md`, body inherited verbatim via `inherit-body` with two reviewed host-path replacements), and route it from `poteto-help`'s skill table and `recipes.md`. Add the missing `/reframe` recipe.
+- Bring `/statechart`'s Lean 4 proof compilation under the Pi boundary: keep upstream's Lean implementation, tests, and corpus verbatim, and replace the toolchain resolver. Pi uses only an already-installed Lean v4.34.1, from `LEAN_SYSROOT`, a real `lean`/`lake` file on `PATH`, or elan's installed `toolchains/leanprover--lean4---v4.34.1/bin`; both binaries must report `v4.34.1`, and anything else exits `2`. Pi never runs a bare `lean`/`lake`, `mise`, `elan`, or any downloader, because elan's `PATH` proxies download a missing toolchain when invoked, and `LEAN_SYSROOT=$HOME/.elan` is refused for the same reason. The packaged `scripts/statechart` launcher becomes a Pi override that keeps upstream's Node/Bun/Deno selection but dispatches through `entry.mjs`; every Deno 2.x run is refused with exit `2`, replay included.
+- Run the upstream Lean suites in the regular gate (`lean-cli` including the POSIX launcher case, `lean-deps`, `lean-steps`, `lean-view`, `lean-attribute`, `lean-live`, `lean-render`), and add `fast-check 4.5.3` to the root dev dependencies, matching the upstream statechart package.
+- Follow `0.15.51`'s eval controls in the Pi `poteto-mode` eval playbook: preregistration, paired control and negative-control tasks, ablation, deterministic checks before a cross-vendor judge, `k >= 2` trials with spread or `pass^k`, order-swapped pairwise judging with verbosity-bias checks, transcript adherence and contamination audits, intention-to-treat reporting, and blinded baseline pairs. Pi keeps the role-seat contract and does not introduce the Cursor slug `claude-opus-5-5-medium-fast`.
+- Record the Lean 4 decision in [integration-decisions.md](docs/integration-decisions.md): Lean 4 mode is in, the toolchain is operator-installed only, and the launcher is a reviewed Pi override.
+- Refresh [fidelity.md](docs/fidelity.md). Overall fidelity stays below the 94% gate because two `substitute` entries (`make-bot-ui`, `setup-pstack`) remain in the denominator with no ported Markdown; the threshold and allowlist are unchanged.
+
 ## 0.4.0
 
 - Sync the unified upstream snapshot (`516` archived files), source lists, and LF-normalized sha256 manifest (`925` items) from `0.15.36` (`c742dd61`) to `0.15.48` (`9e278fe4`). Record per-file deltas in [the 0.15.48 plan](docs/upstream-update-01548-plan.md) and [the 0.15.48 validation record](docs/validation-upstream-01548.md).
