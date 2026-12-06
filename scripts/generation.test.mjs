@@ -409,3 +409,24 @@ test('reject missing subagentOnlyExtensions in comment-sicko', () => fixture(asy
   await writeFile(path, (await readFile(path, 'utf8')).replace('subagentOnlyExtensions: ../extensions/pstack/index.ts\n', ''));
   await rejectInBothModes(dir, /Agents requiring package extension tools must declare subagentOnlyExtensions/);
 }));
+
+test('reject stale host-instruction replacement and unreviewed replacement source', () => fixture(async dir => {
+  const replacements = resolve(dir, 'adapters/pi/no-prose/skill-replacements.json');
+  const original = JSON.parse(await readFile(replacements, 'utf8'));
+  const stale = original.map((item, index) => index === 0 ? { ...item, from: 'Text that no longer appears in the pinned body.' } : item);
+  await writeFile(replacements, JSON.stringify(stale, null, 2) + '\n');
+  await rejectInBothModes(dir, /Stale host replacement/);
+  await writeFile(replacements, JSON.stringify(original, null, 2) + '\n');
+
+  // A replacement file is a review decision per source: pointing another
+  // skill's entry at no-prose's file must fail rather than silently rewriting
+  // text that was never reviewed.
+  await mutateJSON(dir, 'docs/port-map.json', map => {
+    map.entries.find(e => e.destination === 'skills/tdd/SKILL.md').adaptation = {
+      strategy: 'inherit-body',
+      override: null,
+      replacements: 'adapters/pi/no-prose/skill-replacements.json',
+    };
+  });
+  await rejectInBothModes(dir, /Body replacements are limited to reviewed host-instruction sources/);
+}));

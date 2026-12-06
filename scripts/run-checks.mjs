@@ -66,6 +66,18 @@ export const CHECK_PLAN = [
   // without TLC, a renderer, a user cache, or a temporary source tree.
   { name: 'chart.test.ts', command: skillTest('skills/statechart/scripts/test/chart.test.ts'), timeoutMs: 300_000, env: { XDG_CACHE_HOME: resolve(root, 'scripts/fixtures/statechart-no-renderer') } },
   { name: 'messages.test.ts', command: skillTest('skills/statechart/scripts/test/messages.test.ts') },
+  // Lean suites from the same pinned snapshot, selected the way upstream's
+  // validate-plugins workflow selects them (`test/*.test.ts`), including the POSIX
+  // launcher case and the renderer-dependent lean-render suite. lean-live selects
+  // itself and skips every case unless LEAN_SYSROOT points at a real Lean v4.34.1,
+  // exactly as upstream does.
+  { name: 'lean-cli.test.ts', command: skillTest('skills/statechart/scripts/test/lean-cli.test.ts'), timeoutMs: 300_000 },
+  { name: 'lean-deps.test.ts', command: skillTest('skills/statechart/scripts/test/lean-deps.test.ts') },
+  { name: 'lean-steps.test.ts', command: skillTest('skills/statechart/scripts/test/lean-steps.test.ts') },
+  { name: 'lean-view.test.ts', command: skillTest('skills/statechart/scripts/test/lean-view.test.ts') },
+  { name: 'lean-attribute.test.ts', command: skillTest('skills/statechart/scripts/test/lean-attribute.test.ts') },
+  { name: 'lean-render.test.ts', command: skillTest('skills/statechart/scripts/test/lean-render.test.ts'), timeoutMs: 300_000 },
+  { name: 'lean-live.test.ts', command: skillTest('skills/statechart/scripts/test/lean-live.test.ts'), timeoutMs: 600_000 },
   { name: 'check-p3-readonly-gate', command: withFlags(script('check-p3-readonly-gate.mjs'), '--allow-skip') },
   { name: 'check-abort-state', command: script('check-abort-state.mjs') },
   { name: 'check-parallel-roles', command: withFlags(script('check-parallel-roles.mjs'), '--allow-skip') },

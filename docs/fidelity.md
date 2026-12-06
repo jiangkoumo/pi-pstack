@@ -1,6 +1,6 @@
 # pi-pstack upstream fidelity
 
-Files: 125  flagged: 4  overall kept (excluding Cursor substitutions): 2892/3118 = 93%
+Files: 136  flagged: 3  overall kept (excluding Cursor substitutions): 3054/3281 = 93%
 
 Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 
@@ -8,8 +8,7 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 |---|---|---|---|---|---|---|---|---|
 | skills/make-bot-ui/SKILL.md | 73 | 0 | 0 | 73 | 2 | 0 | MISSING | ! |
 | skills/setup-pstack/SKILL.md | 80 | 0 | 0 | 80 | 20 | 0 | MISSING | ! |
-| skills/poteto-help/SKILL.md | 170 | 136 | 9 | 11 | 14 | 17 | 87% | ! |
-| skills/statechart/SKILL.md | 107 | 103 | 0 | 4 | 0 | 27 | 96% | ! |
+| skills/poteto-help/SKILL.md | 173 | 139 | 9 | 11 | 14 | 17 | 87% | ! |
 | skills/poteto-mode/playbooks/worktree-cleanup.md | 30 | 22 | 6 | 2 | 0 | 59 | 73% |  |
 | skills/poteto-mode/playbooks/runtime-forensics.md | 17 | 13 | 1 | 3 | 0 | 12 | 76% |  |
 | skills/how/SKILL.md | 13 | 10 | 1 | 2 | 0 | 31 | 77% |  |
@@ -27,11 +26,12 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 | skills/poteto-help/references/prompting.md | 44 | 42 | 2 | 0 | 0 | 5 | 96% |  |
 | skills/poteto-mode/playbooks/perf-issue.md | 23 | 21 | 1 | 0 | 1 | 36 | 96% |  |
 | skills/poteto-mode/playbooks/babysit.md | 26 | 25 | 0 | 1 | 0 | 38 | 96% |  |
+| skills/statechart/SKILL.md | 139 | 134 | 2 | 3 | 0 | 40 | 96% |  |
 | skills/teach/SKILL.md | 62 | 60 | 1 | 1 | 0 | 31 | 97% |  |
 | skills/show-me-your-work/SKILL.md | 66 | 63 | 1 | 1 | 1 | 36 | 97% |  |
 | skills/no-comments/SKILL.md | 36 | 35 | 0 | 1 | 0 | 25 | 97% |  |
-| skills/poteto-mode/playbooks/eval.md | 38 | 35 | 0 | 1 | 2 | 27 | 97% |  |
 | skills/create-verification-skill/SKILL.md | 73 | 71 | 2 | 0 | 0 | 34 | 97% |  |
+| skills/poteto-mode/playbooks/eval.md | 48 | 45 | 0 | 1 | 2 | 29 | 98% |  |
 | skills/poteto-mode/playbooks/hillclimb.md | 46 | 44 | 1 | 0 | 1 | 45 | 98% |  |
 | skills/poteto-mode/references/bugbot-triage.md | 94 | 92 | 1 | 1 | 0 | 5 | 98% |  |
 | skills/benchmark-checklist/SKILL.md | 50 | 49 | 0 | 1 | 0 | 29 | 98% |  |
@@ -49,7 +49,8 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 | skills/ketchup-video/SKILL.md | 43 | 43 | 0 | 0 | 0 | 50 | 100% |  |
 | skills/ketchup/SKILL.md | 82 | 82 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/maintain-formal-verification-skill/SKILL.md | 81 | 81 | 0 | 0 | 0 | 41 | 100% |  |
-| skills/poteto-help/references/recipes.md | 64 | 64 | 0 | 0 | 0 | 5 | 100% |  |
+| skills/no-prose/SKILL.md | 37 | 36 | 0 | 0 | 1 | 0 | 100% |  |
+| skills/poteto-help/references/recipes.md | 66 | 66 | 0 | 0 | 0 | 5 | 100% |  |
 | skills/poteto-mode/playbooks/authoring-a-skill.md | 12 | 11 | 0 | 0 | 1 | 25 | 100% |  |
 | skills/poteto-mode/playbooks/autonomous-run.md | 21 | 20 | 0 | 0 | 1 | 42 | 100% |  |
 | skills/poteto-mode/playbooks/autopilot-full.md | 58 | 58 | 0 | 0 | 0 | 49 | 100% |  |
@@ -91,7 +92,7 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 | skills/reflect/SKILL.md | 13 | 13 | 0 | 0 | 0 | 20 | 100% |  |
 | skills/reframe/SKILL.md | 12 | 12 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/sharpen/SKILL.md | 9 | 9 | 0 | 0 | 0 | 4 | 100% |  |
-| skills/statechart/references/render.md | 25 | 25 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/references/render.md | 15 | 15 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/statechart/scripts/test/corpus/Counter/report.md | 4 | 4 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/statechart/scripts/test/corpus/CounterAction/report.md | 6 | 6 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/statechart/scripts/test/corpus/CounterDeadlock/report.md | 8 | 8 | 0 | 0 | 0 | 0 | 100% |  |
@@ -125,6 +126,16 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 | skills/statechart/scripts/test/corpus/TwoPhaseFixed/report.md | 8 | 8 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/statechart/scripts/test/corpus/TypeGuard/report.md | 5 | 5 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/statechart/scripts/test/corpus/UserNoDeadlock/report.md | 4 | 4 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/BranchFold/report.md | 10 | 10 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/Clean/report.md | 13 | 13 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md | 9 | 9 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/EquationArms/report.md | 7 | 7 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md | 13 | 13 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md | 6 | 6 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/Mutual/report.md | 9 | 9 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md | 9 | 9 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/TermMode/report.md | 4 | 4 | 0 | 0 | 0 | 0 | 100% |  |
+| skills/statechart/scripts/test/lean-corpus/WithSorry/report.md | 10 | 10 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/tdd/SKILL.md | 32 | 32 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/technical-writing/SKILL.md | 65 | 65 | 0 | 0 | 0 | 0 | 100% |  |
 | skills/typescript-best-practices/SKILL.md | 33 | 33 | 0 | 0 | 0 | 1 | 100% |  |
@@ -282,12 +293,6 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 - Guide page 6 covers opening, babysitting, and landing a PR.
 - Guide page 9 covers each of these.
 
-### skills/statechart/SKILL.md
-- scripts/statechart.ts is TypeScript, so run it with a runtime that can execute TypeScript.
-- scripts/statechart is a POSIX shell script that picks one.
-- On native Windows, run node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts with Node 22.18 to 22.x, or Node 23.6 or later.
-- The first run installs TLC and Java with mise and needs the network.
-
 ### skills/poteto-mode/playbooks/worktree-cleanup.md
 - The transcript scan is slow, so background it.
 - Per Autonomy, clean and merged and not-in-use proceeds.
@@ -333,6 +338,11 @@ Thresholds: kept >= 0.85, reworded >= 0.55; flag if kept < 70% or lost > 3
 
 ### skills/poteto-mode/playbooks/babysit.md
 - Reply with gh api --method POST "repos/<owner>/<repo>/pulls/<pr>/comments/<comment-id>/replies" --input <payload.json> or origin pr thread reply <thread-id> <pr> --body-file <reply-file>, never with shell built from comment text.
+
+### skills/statechart/SKILL.md
+- scripts/statechart runs scripts/statechart.ts with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later.
+- On native Windows, run node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts with Node 22.18 to 22.x, or Node 23.6 or later.
+- The first TLA+ run installs TLC and Java with mise and needs network access.
 
 ### skills/teach/SKILL.md
 - Generate that picture, don't settle for describing it in words.

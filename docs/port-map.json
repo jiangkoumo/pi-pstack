@@ -1,6 +1,6 @@
 {
-  "commit": "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
-  "pluginVersion": "0.15.48",
+  "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "pluginVersion": "0.15.51",
   "dispositions": {
     "ported": "已适配；验证强度按 reason 和 audit.scope 记录",
     "substitute": "必要子集已有替代或已决定路线，完整入口待相应阶段实现",
@@ -465,11 +465,35 @@
     },
     {
       "kind": "skills",
+      "source": "pstack/skills/no-prose/SKILL.md",
+      "disposition": "ported",
+      "phase": "P5",
+      "destination": "skills/no-prose/SKILL.md",
+      "reason": "已继承上游 no-prose 0.15.51 正文，仅按 Pi 宿主路径替换两处 Cursor 目录；已接入 poteto-help 索引与 recipes，见 validation-upstream-01551.md",
+      "audit": {
+        "sourceRead": true,
+        "relativeLinks": [
+          "../poteto-mode/playbooks/eval.md"
+        ],
+        "scope": "inherit-body with reviewed host-instruction replacements (adapters/pi/no-prose/skill-replacements.json); engineering guidance kept byte-verbatim"
+      },
+      "adaptation": {
+        "strategy": "inherit-body",
+        "override": null,
+        "replacements": "adapters/pi/no-prose/skill-replacements.json"
+      },
+      "evidence": "validation-upstream-01551.md",
+      "dependencies": [
+        "skills/poteto-mode/playbooks/eval.md"
+      ]
+    },
+    {
+      "kind": "skills",
       "source": "pstack/skills/poteto-help/SKILL.md",
       "disposition": "ported",
       "phase": "P5",
       "destination": "skills/poteto-help/SKILL.md",
-      "reason": "已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明，现已追平至 9e278fe4（0.15.48，含 /reframe）",
+      "reason": "已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明；上游归档已更新到 aa9d1dfe（0.15.51），已安装索引中的 /no-prose 行、/correct 对比、/statechart 行与 recipes 的 /reframe、/no-prose 已同步，见 validation-upstream-01551.md",
       "audit": {
         "sourceRead": true,
         "relativeLinks": [
@@ -1599,7 +1623,7 @@
       "disposition": "ported",
       "phase": "P5",
       "destination": "skills/statechart/SKILL.md",
-      "reason": "已统一固定到 9e278fe4（0.15.48）；保留 TypeScript 编译器与 Pi 执行边界；见 docs/validation-statechart-ci.md 与 docs/validation-upstream-01548.md",
+      "reason": "已统一固定到 aa9d1dfe（0.15.51）；保留上游 TypeScript 编译器、Lean 4 实现与测试，由 Pi 执行边界收口（只接受已安装的 Lean v4.34.1，绝不自动安装，launcher 改为 override）；见 validation-statechart-lean.md",
       "audit": {
         "sourceRead": true,
         "relativeLinks": [],
@@ -1611,7 +1635,7 @@
         "append": "adapters/pi/statechart/skill-tail.md",
         "replacements": "adapters/pi/statechart/skill-replacements.json"
       },
-      "evidence": "validation-statechart-sync.md",
+      "evidence": "validation-statechart-lean.md",
       "dependencies": "from-template"
     },
     {
@@ -1995,6 +2019,226 @@
       "dependencies": []
     },
     {
+      "source": "pstack/skills/statechart/scripts/lean/Extract.lean",
+      "destination": "skills/statechart/scripts/lean/Extract.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts",
+      "destination": "skills/statechart/scripts/lean/backends/lemma-chart.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/backends/mermaid.ts",
+      "destination": "skills/statechart/scripts/lean/backends/mermaid.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/backends/proof-chart.ts",
+      "destination": "skills/statechart/scripts/lean/backends/proof-chart.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/backends/report.ts",
+      "destination": "skills/statechart/scripts/lean/backends/report.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/frontends/facts.ts",
+      "destination": "skills/statechart/scripts/lean/frontends/facts.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/frontends/view.ts",
+      "destination": "skills/statechart/scripts/lean/frontends/view.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/ir.ts",
+      "destination": "skills/statechart/scripts/lean/ir.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/attribute.ts",
+      "destination": "skills/statechart/scripts/lean/passes/attribute.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/blocks.ts",
+      "destination": "skills/statechart/scripts/lean/passes/blocks.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/budget.ts",
+      "destination": "skills/statechart/scripts/lean/passes/budget.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/check.ts",
+      "destination": "skills/statechart/scripts/lean/passes/check.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/contract.ts",
+      "destination": "skills/statechart/scripts/lean/passes/contract.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/fold.ts",
+      "destination": "skills/statechart/scripts/lean/passes/fold.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/inline.ts",
+      "destination": "skills/statechart/scripts/lean/passes/inline.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/mark.ts",
+      "destination": "skills/statechart/scripts/lean/passes/mark.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/reduce.ts",
+      "destination": "skills/statechart/scripts/lean/passes/reduce.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/trust.ts",
+      "destination": "skills/statechart/scripts/lean/passes/trust.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts",
+      "destination": "skills/statechart/scripts/lean/passes/view-lemmas.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/pipeline.ts",
+      "destination": "skills/statechart/scripts/lean/pipeline.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/run.ts",
+      "destination": "skills/statechart/scripts/lean/run.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/lean/toolchain.ts",
+      "destination": "skills/statechart/scripts/lean/toolchain.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
       "source": "pstack/skills/statechart/scripts/package.json",
       "destination": "skills/statechart/scripts/package.json",
       "status": "accepted",
@@ -2109,8 +2353,8 @@
       "destination": "skills/statechart/scripts/statechart",
       "status": "accepted",
       "adaptation": {
-        "strategy": "verbatim",
-        "override": null
+        "strategy": "override",
+        "override": "adapters/pi/overrides/skills/statechart/scripts/statechart.template"
       },
       "dependencies": []
     },
@@ -5827,6 +6071,666 @@
     {
       "source": "pstack/skills/statechart/scripts/test/labels.ts",
       "destination": "skills/statechart/scripts/test/labels.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-attribute.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-attribute.test.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-cli.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-cli.test.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/BranchFold/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Clean/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Clean/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Clean/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Clean/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Clean/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Clean/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/EquationArms/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Mutual/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/Mutual/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/TermMode/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/TermMode/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean",
+      "destination": "skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit",
+      "destination": "skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json",
+      "destination": "skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd",
+      "destination": "skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md",
+      "destination": "skills/statechart/scripts/test/lean-corpus/WithSorry/report.md",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-deps.test.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-live.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-live.test.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-render.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-render.test.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-steps.test.ts",
+      "status": "accepted",
+      "adaptation": {
+        "strategy": "verbatim",
+        "override": null
+      },
+      "dependencies": []
+    },
+    {
+      "source": "pstack/skills/statechart/scripts/test/lean-view.test.ts",
+      "destination": "skills/statechart/scripts/test/lean-view.test.ts",
       "status": "accepted",
       "adaptation": {
         "strategy": "verbatim",

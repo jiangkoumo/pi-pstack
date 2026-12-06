@@ -4,6 +4,18 @@
 
 项目采用“固定上游源码＋Pi 适配层＋生成分发资源”。依据是官方 Claude Code 接入已采用适配表与生成目录，见 [来源与证据](sources.md#官方跨宿主接入的参考证据)。P2.5 已完成迁移并保留 P1/P2 的配置契约与历史证据，导入基线仍为 `f713f14203cd6420cec13cd7c55c32d598dbab68`。P3 已实现代理生成、角色接线、前后台真实 child 拒写、worktree 隔离、双模型只读审阅，以及带 handoff、独立 review 和机械 gate 的写代码委派流程。
 
+## 近期上游跟进：0.15.51
+
+上游 `0.15.48`（`9e278fe4`）→ `0.15.51`（`aa9d1dfe`）由五张卡完成追平，分支为 `upstream-01551`，逐项结论见 [0.15.51 验收记录](validation-upstream-01551.md)：
+
+- **T1 重新固定**：归档 605 个上游文件，`source-files.json` 605 项、`upstream-manifest.json` 1101 项逐字分发、`port-map.json` 88 条（`preparedResources` 505）。新增 89 文件（22 个 Lean 4 实现、66 个 Lean 测试/语料、`no-prose`）。
+- **T2 statechart Lean 4**：保留上游 Lean 算法、测试与语料，只加 Pi 执行边界。工具链只接受 `LEAN_SYSROOT` 或 `PATH` 上已安装的 `lean`/`lake`，两者都必须报告正好 `v4.34.1`；缺失或版本不符以退出码 2 停止。绝不运行 `mise`、`elan` 或任何下载器。打包 launcher 由逐字分发改为 override（manifest 1101），仍保留 Node/Bun/Deno 选择，但执行 `entry.mjs`，使加载钩子在裸 launcher 路径上也生效；Deno 2.x 一律以退出码 2 拒绝，回放也不例外。Lean 测试门禁与上游一致（`lean-cli` 含 POSIX launcher 用例，并注册 `lean-live`、`lean-render`）。
+- **T3 `/no-prose` 与路由**：`no-prose` 以 `inherit-body` 生成，只替换两处 Cursor 目录；`poteto-help` 加 `/no-prose` 行与 `/correct` 对比、更新 `/statechart` 行，`recipes.md` 补 `/reframe` 与 `/no-prose`。
+- **T4 eval 控制项**：`eval.md` 补预注册、配对对照、负对照、消融、确定性检查、跨供应商 judge、`k >= 2`、顺序配平、transcript 污染审计与 blinded baseline pairs；Pi 不引入上游的 Cursor slug `claude-opus-5-5-medium-fast`，改用角色席位。
+- **T5 文档与记录**：本页、`sources.md`、`CHANGELOG`、`port-status`、README 与 `skill-audit` 计数、`fidelity.md` 重跑与本验收记录。
+
+未发布，不改包版本。
+
 ## 近期上游跟进：0.15.48
 
 [0.15.48 同步计划](upstream-update-01548-plan.md) 分两阶段完成追平：`0.15.42–0.15.44` 已由 `U44-1`–`U44-4` 合入（单文件化 `how`/`why`、精简 `architect`/`reflect`/原则/`poteto-mode`/playbooks、新增 `worker.md`、移除已退役的 `orchestrate` 与 `check-plan`），`0.15.44–0.15.48` 由 `U48-1`–`U48-4` 合入（统一固定到 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc`、接入 `/skill:reframe` 并更新 `poteto-help` 路由表、对齐 `statechart` 的 `0.15.42`/`0.15.46` 适配与测试、核实 `setup-pstack` 仅涉 Cursor 规则并记录保真度现状）。各卡验收与待裁决项见 [0.15.48 验收记录](validation-upstream-01548.md)。未发布，不改包版本。

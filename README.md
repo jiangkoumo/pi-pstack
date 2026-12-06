@@ -8,7 +8,7 @@
 
 pstack 是一套工程方法：24 条工程原则、22 个工作流程（调查、修 bug、做功能、重构、自主运行……）、独立审阅、多模型分工，以及形式化验证。这个包把它们做成原生的 Pi 技能和扩展，装上就能用。
 
-> 非官方移植。上游统一固定为 pstack 0.15.48（`9e278fe4`），来源与适配见 [来源记录](docs/sources.md)。
+> 非官方移植。上游统一固定为 pstack 0.15.51（`aa9d1dfe`），来源与适配见 [来源记录](docs/sources.md)。
 
 ## 能做什么
 
@@ -69,17 +69,17 @@ pi install npm:pi-subagents
 
 ## 和上游的对应关系
 
-上游 87 项全部有去处：
+上游 88 项全部有去处：
 
 | 类别 | 数量 | 处理方式 |
 | :--- | :---: | :--- |
 | 工程原则 | 24 | 移植 |
 | 工作流程（playbooks） | 22 | 移植，去掉自动 commit，加上 Pi 的授权门 |
-| 技能 | 34 | 移植，接入角色模型与只读工具白名单（含 `reframe` 与 `poteto-mode/worker.md`） |
+| 技能 | 35 | 移植，接入角色模型与只读工具白名单（含 `reframe`、`no-prose` 与 `poteto-mode/worker.md`） |
 | 代理 | 2 | 移植（`poteto-agent`、`comment-sicko`），另加 `verifier`、`prose-writer` 等角色代理 |
 | 替代 | 5 | Benny 三项自动化、`make-bot-ui`、`setup-pstack`（改成扩展命令） |
 
-逐项对照见 [port-map.json](docs/port-map.json) 和 [skill-audit.md](docs/skill-audit.md)。上游正文按句子做保真度检查，门禁要求整体不低于 94%（`npm run check:fidelity`；`0.15.48` 上游精简后当前待裁决的整体分母说明见 [validation-upstream-01548.md](docs/validation-upstream-01548.md)）。
+逐项对照见 [port-map.json](docs/port-map.json) 和 [skill-audit.md](docs/skill-audit.md)。上游正文按句子做保真度检查，门禁要求整体不低于 94%（`npm run check:fidelity`）。`0.15.51` 下整体保真度仍低于 94%，原因与按已知限制接受的口径见 [validation-upstream-01551.md](docs/validation-upstream-01551.md)。
 
 ## 安全边界
 
