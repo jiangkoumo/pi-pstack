@@ -490,7 +490,7 @@
       "disposition": "ported",
       "phase": "P5",
       "destination": "skills/poteto-help/SKILL.md",
-      "reason": "已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明，现已追平至 aa9d1dfe（0.15.51）",
+      "reason": "已适配完整技能索引；0.15.36（c742dd61）期曾同步 Autopilot-stack 与带字幕 ketchup-video 说明；上游归档已更新到 aa9d1dfe（0.15.51），已安装索引中的 /no-prose 与 Lean 4 行待 T3 同步",
       "audit": {
         "sourceRead": true,
         "relativeLinks": [
