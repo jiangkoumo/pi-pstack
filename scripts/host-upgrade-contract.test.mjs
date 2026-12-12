@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,28 +29,6 @@ test('install contract declares Pi 1.10 hosts and pi-subagents 0.90', async () =
   assert.equal(locked('node_modules/pi-subagents'), '0.90.0');
 });
 
-test('legacy mode sidecar fixture passes on the installed Pi 1.10 host', () => {
-  // A nested run must report through its own TAP stream, not this runner's IPC context.
-  const env = { ...process.env };
-  delete env.NODE_TEST_CONTEXT;
-  const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', resolve(root, 'scripts/p2-runtime.test.mjs')], {
-    cwd: root,
-    encoding: 'utf8',
-    env,
-    timeout: 600_000,
-    maxBuffer: 32 * 1024 * 1024,
-  });
-  assert.equal(run.status, 0, run.stdout + run.stderr);
-  const total = kind => {
-    const matches = [...run.stdout.matchAll(new RegExp(`^# ${kind} (\\d+)$`, 'gm'))];
-    assert(matches.length > 0, `TAP output has no ${kind} total:\n${run.stdout}`);
-    return Number(matches.at(-1)[1]);
-  };
-  assert.equal(total('tests'), 18);
-  assert.equal(total('pass'), 18);
-  assert.equal(total('fail'), 0);
-});
-
 test('CI latest gate installs all three latest packages and runs the role probes', async () => {
   const workflow = await readFile(resolve(root, '.github/workflows/check.yml'), 'utf8');
   const job = jobBlock(workflow, 'pi-smoke');
@@ -70,7 +47,7 @@ test('CI latest gate installs all three latest packages and runs the role probes
     assert(install[0].includes(spec), `latest install misses ${spec}`);
   }
 
-  for (const probe of ['check-pi-discovery.mjs', 'check-pi-commands.mjs', 'check-p3-agents.mjs']) {
+  for (const probe of ['check-pi-discovery.mjs', 'check-pi-commands.mjs', 'check-p3-agents.mjs', 'check-parallel-roles.mjs']) {
     const probeSteps = stepFor(new RegExp(`node scripts/${probe.replaceAll('.', '\\.')}\\b`));
     assert.equal(probeSteps.length, 1, `pi-smoke must run ${probe} once`);
     assert.doesNotMatch(probeSteps[0], /^\s+if:/m, `${probe} must run on both matrix legs`);

@@ -65,6 +65,8 @@ jobs:
           timeout 60s node scripts/check-pi-commands.mjs
       - name: Role agents register through the pi-subagents runtime event
         run: timeout 60s node scripts/check-p3-agents.mjs
+      - name: Real role agents register through pi-subagents
+        run: timeout 120s node scripts/check-parallel-roles.mjs
 
   verifier-sandbox:
     runs-on: macos-latest
