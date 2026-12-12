@@ -4,6 +4,10 @@
 
 项目采用“固定上游源码＋Pi 适配层＋生成分发资源”。依据是官方 Claude Code 接入已采用适配表与生成目录，见 [来源与证据](sources.md#官方跨宿主接入的参考证据)。P2.5 已完成迁移并保留 P1/P2 的配置契约与历史证据，导入基线仍为 `f713f14203cd6420cec13cd7c55c32d598dbab68`。P3 已实现代理生成、角色接线、前后台真实 child 拒写、worktree 隔离、双模型只读审阅，以及带 handoff、独立 review 和机械 gate 的写代码委派流程。
 
+## 当前宿主基线
+
+宿主依赖为 Pi 1.10.0、pi-ai 1.10.0、pi-subagents 0.90.0（peer `>=0.90.0 <0.91.0`），Node 门槛 `>=22.19.0`。P1 的主机升级卡把三件套升到该基线，全量检查 44/44 通过，并修掉 `p2-runtime` 的 sidecar 夹具：Pi 1.8 起会话目录延迟到第一次写会话文件才创建，测试在写旧版 `*.pstack-mode.json` 前先建父目录，产品代码 `saveModeState` 不变。逐项结果见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。上游源码基线不受影响，仍为 `aa9d1dfe` / 0.15.51。
+
 ## 近期上游跟进：0.15.51
 
 上游 `0.15.48`（`9e278fe4`）→ `0.15.51`（`aa9d1dfe`）由五张卡完成追平，分支为 `upstream-01551`，逐项结论见 [0.15.51 验收记录](validation-upstream-01551.md)：
@@ -69,7 +73,7 @@ pi-pstack/
 └── THIRD_PARTY_NOTICES.md
 ```
 
-当前 package.json 声明 extensions、skills 以及 pi.subagents.agents: ["./agents"]，代理 frontmatter 设置 package: pstack。该发现机制已通过 pi-subagents 0.79.0 模块检查，P3 步骤 1 已实现导出。核心技能保持独立可用；多模型与角色对接在后续步骤验收。
+当前 package.json 声明 extensions、skills 以及 pi.subagents.agents: ["./agents"]，代理 frontmatter 设置 package: pstack。该发现机制已通过 pi-subagents 0.79.0 模块检查、0.90.0 真实宿主检查（`check-parallel-roles` 6/6），P3 步骤 1 已实现导出。核心技能保持独立可用；多模型与角色对接在后续步骤验收。
 
 Pi 提供的宿主包按官方文档声明为 peerDependencies，不打进运行时 dependencies。其他依赖只在实际引用时添加。
 
@@ -95,7 +99,7 @@ Pi 提供的宿主包按官方文档声明为 peerDependencies，不打进运行
 | /setup-pstack | 检测实际可用模型并配置角色 |
 | /skill:correct <范围> | 在任务授权范围内识别重复错误并落实约束 |
 
-持续模式命令现使用 `/poteto on|off|status`；显式 `/skill:poteto-mode <任务>` 不改变持续状态。原状态格式与恢复行为保持兼容，无需迁移。旧 `/poteto-mode` 在 0.3.x 和 0.4.x 保留，每次执行先显示「/poteto-mode 已弃用，请改用 /poteto on|off|status，将在 0.5.0 移除」，0.5.0 移除。Pi 1.4 的公开 RegisteredCommand API 不支持隐藏补全，因此旧别名仍可见，描述以 `[已弃用]` 开头。
+持续模式命令现使用 `/poteto on|off|status`；显式 `/skill:poteto-mode <任务>` 不改变持续状态。原状态格式与恢复行为保持兼容，无需迁移。旧 `/poteto-mode` 在 0.3.x 和 0.4.x 保留，每次执行先显示「/poteto-mode 已弃用，请改用 /poteto on|off|status，将在 0.5.0 移除」，0.5.0 移除。Pi 1.10 的公开 RegisteredCommand API 不支持隐藏补全，因此旧别名仍可见，描述以 `[已弃用]` 开头。
 
 P2 已通过 before_agent_start 更新单个系统区块，通过 appendEntry 记录非模型模式状态，并按活动分支恢复；生成式迁移保留该行为，不将完整技能每轮重复塞进上下文。
 
@@ -146,7 +150,7 @@ P2 已通过 before_agent_start 更新单个系统区块，通过 appendEntry �
 
 ## P3：多代理与多模型
 
-- [x] 核实 pi-subagents（当前实测 0.79.0，历史模块探针基线 0.78.0）的包清单发现、命名空间、覆盖、工具/上下文字段及公开注册接口；隔离模块检查通过。
+- [x] 核实 pi-subagents（当前实测 0.90.0；P3 当时为 0.79.0，历史模块探针基线 0.78.0）的包清单发现、命名空间、覆盖、工具/上下文字段及公开注册接口；隔离模块检查通过。
 - [x] P2.5 通过后，将 poteto-agent 和 comment-sicko 纳入适配层和生成清单，通过 pi.subagents.agents 发现；核心技能保持可独立使用。
 - [x] 先迁移一个多模型只读审阅流程，再迁移写代码的委派流程；接通 P2 角色配置，模型不可用时明确失败，不静默回退到会话模型。（只读多模型审阅已完成双模型实测闭环，26 条意见逐条核实；写代码委派已实现父代理 handoff + 机械 gate，并用真实 host/fixture 模型跑通 writer→reviewer→gate 的正反向流程。reviewer 不是自动启动，gate 为父代理侧约束，见 validation-p3-writer.md）
 - [x] 用实际只读 allowlist 约束 reviewer，核实间接工具能力；尝试写入普通、忽略及未跟踪文件均应被拒绝，不能仅以提示词和 git status 证明只读。（前台+后台 detached runner 均已验证，见 validation-p3-background.md）

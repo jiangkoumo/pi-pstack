@@ -2,6 +2,8 @@
 
 核对日期：2026-10-16。结论适用于上游 pstack 0.15.25 固定提交，以及本机 pi-subagents 0.78.0。两项前置阻碍已经转化为有证据的实现路线；实际技能行为和真实子代理运行仍须按移植计划验收。
 
+当前基线（2026-12-12）：Pi 1.10.0 / pi-subagents 0.90.0（peer `>=0.90.0 <0.91.0`）。本文件早期段落保留当时的核对版本；当前结论以 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md) 为准。
+
 ## 后续架构决定：固定源码与 Pi 适配层
 
 用户在核对官方 Claude Code 接入后，已同意后续采用“固定上游源码＋Pi 适配层＋生成分发资源”。参考实现与证据边界见 [来源与证据](sources.md#官方跨宿主接入的参考证据)，实施顺序见 [P2.5](migration-plan.md#p25生成式适配迁移)。本节是后续决定；下文隔离检查记录仍保留原核对范围。
@@ -28,7 +30,7 @@
 
 ## 代理发现：采用包清单
 
-pi-subagents 0.78.0 的 docs/agents.md 及 src/agents/agents.js 明确支持两种等价声明：顶层 pi-subagents.agents 或 pi.subagents.agents。本项目统一使用后者：
+pi-subagents 0.78.0 的 docs/agents.md 及 src/agents/agents.js 明确支持两种等价声明：顶层 pi-subagents.agents 或 pi.subagents.agents。0.90.0 的 `docs/agents.md` 仍支持同样两种声明，当前 peer 范围为 `>=0.90.0 <0.91.0`；下面的记录保留 0.78.0 的核对原文。本项目统一使用后者：
 
 ```json
 {
@@ -57,6 +59,8 @@ pi-subagents 0.78.0 的 docs/agents.md 及 src/agents/agents.js 明确支持两�
 事件调用同步返回可 dispose 的 registration；没有 owner 时抛出明确错误。初始化后要避免重复注册，退出/reload 时释放。不要同时用文件发现和运行时注册定义同一代理；运行时合并会拒绝配置代理/别名冲突。
 
 本次检查覆盖缺少 owner 的错误、注册、重复名称拒绝和 dispose 幂等性。未在真实 Pi 扩展宿主中检查事件时序、reload、shutdown 或后台子进程传播。首版采用文件发现，无需依赖这些运行时行为。
+
+0.90.0 复核（2026-12-12）：事件名仍是 `pi-subagents:runtime-agent-register:v1`，版本为 1；安装包 `node_modules/pi-subagents/docs/extension-api.md` 第 189、213、220 行仍给出事件契约、`pi.events.emit(...)` 用法与 `registerAgentViaEvents()`。`scripts/check-p3-agents.mjs` 用 mock，只证明包存在和事件接线；`scripts/check-parallel-roles.mjs` 走真实 pi-subagents 公开入口，结果为 6/6 通过、22 次真实子代理请求。P1 已把这两条检查加入 `pi-smoke` 的两条 matrix 腿。项目仍以文件发现为主，运行时注册仍是备选；逐项结果见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。
 
 运行时定义与文件 frontmatter 字段并非完全同名，例如 defaultAsync 对应文件 async；advertise 不支持运行时注册。不要把 Markdown frontmatter 原样当注册对象传入。
 
@@ -131,6 +135,8 @@ PI_CODING_AGENT_DIR="$PWD/scripts/fixtures/subagents/user" node scripts/check-su
 后续状态：P1 单代理子集、P2 模式与角色配置，以及 P2.5 生成式适配迁移与真实场景验收均已完成，分别见 [P1 验收](validation-p1.md)、[P2 验收](validation-p2.md)、[P2.5 验收](validation-p2-5.md) 与 [真实场景检查](validation-p2-5-live.md)。本文件早期核对记录中的“尚未实现”描述的是当时建档时的检查边界，不替代当前验收记录。
 
 更新记录（2026-10-19）：P3 多代理角色接线、物理只读隔离、双模型审阅、Writer Gate 与 P4 本地打包/隔离安装/升级/卸载主路径均已通过实证验收，见对应验收记录。当前仍待推进项为 P5 规划范围及未授权的 npm 发布。
+
+更新记录（2026-12-12）：宿主升到 Pi 1.10.0 / pi-ai 1.10.0 / pi-subagents 0.90.0（peer `>=0.90.0 <0.91.0`），全量检查 44/44 通过；修复 `p2-runtime` sidecar 夹具的父目录创建（Pi 1.8+ 会话目录延迟创建，产品代码不变）；`pi-smoke` 的 latest 腿改为硬失败并让两条腿都跑 `check-p3-agents` 与 `check-parallel-roles`。上游 pstack 基线不变。见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。
 
 ## 0.15.42–0.15.48 上游变更的 Pi 处置记录
 
