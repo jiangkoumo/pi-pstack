@@ -8,7 +8,7 @@ Node 门槛为 `>=22.19.0`。开发依赖是 `@earendil-works/pi-ai` 1.10.0、`@
 
 从源码运行测试或二次开发时，执行 `npm ci --include=dev && npm test`。显式包含开发依赖可以覆盖本机的 `NODE_ENV=production` 或 npm `omit=dev` 设置；改依赖时执行 `npm install --include=dev` 并提交更新后的锁文件。
 
-本机跑全量要放宽单项超时：`generation.test.mjs` 约 226 秒（本轮两轮实测 226.2 / 226.6 秒），超过默认 90 秒。用 `PSTACK_CHECK_TIMEOUT_MS=300000 npm test`，或 `node scripts/run-checks.mjs --plan test --timeout 600000`。
+本机跑全量要放宽单项超时：`generation.test.mjs` 约 226 秒，超过默认 90 秒。用 `PSTACK_CHECK_TIMEOUT_MS=300000 npm test`，或 `node scripts/run-checks.mjs --plan test --timeout 600000`。
 
 ## CI
 

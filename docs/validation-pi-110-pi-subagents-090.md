@@ -35,7 +35,7 @@
 
 | 检查 | 结果 |
 | --- | --- |
-| `node scripts/run-checks.mjs --plan test --timeout 600000` | 44/44 通过，0 失败，0 超时；两次运行分别 427.9 秒与 431.4 秒（`generation.test.mjs` 分别 226.2 / 226.6 秒），后者在最终提交上，日志 `logs/final-full.log` |
+| `node scripts/run-checks.mjs --plan test --timeout 600000` | 44/44 通过，0 失败，0 超时；耗时约 428–432 秒（`generation.test.mjs` 约 226 秒），最终头那次见 `logs/final-full.log` |
 | `npm run check:generate` | `{"status":"passed","checked":595,"unmanaged":0}` |
 | `check-pi-discovery`（`PI_PSTACK_PI_ROOT` 指向安装的 1.10.0） | 58 个 skill commands，0 条 diagnostics |
 | `check-pi-commands` | 58 条命令，0 次 model request |
