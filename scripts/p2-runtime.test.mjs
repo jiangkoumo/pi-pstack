@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, readFile, rm, writeFile, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { createJiti } from 'jiti';
 import { SessionManager } from '@earendil-works/pi-coding-agent';
 import { spawnSync } from 'node:child_process';
@@ -186,6 +186,7 @@ test('deprecated alias warns on every invocation before changing state, includin
 
 test('new command restores legacy version 1 state files and active branch entries', () => extensionFixture(async ({ commands, messages, manager, ctx }) => {
   const legacy = manager.getSessionFile() + '.pstack-mode.json';
+  await mkdir(dirname(legacy), { recursive: true });
   await writeFile(legacy, JSON.stringify({ version: 1, enabled: true }));
   await commands.get('poteto')('', ctx);
   assert.deepEqual(messages.at(-1).mode, { enabled: true, explicit: true });

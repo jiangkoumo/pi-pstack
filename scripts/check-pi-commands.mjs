@@ -61,7 +61,7 @@ try {
   assert.deepEqual(own.map(command => command.name).sort(), expectedSkills, 'All generated manifest skills appear in actual Pi commands');
   assert(commands.some(command => command.name === 'poteto' && command.source === 'extension'));
   const alias = commands.find(command => command.name === 'poteto-mode' && command.source === 'extension');
-  assert(alias, 'Deprecated alias stays visible with Pi 1.4 public command API');
+  assert(alias, 'Deprecated alias stays visible with the public command API');
   assert.match(alias.description, /^\[已弃用\].*\/poteto.*0\.5\.0/);
   const upstreamSkillCommands = commands.filter(command => command.sourceInfo?.path?.startsWith(resolve(root, 'upstream') + '/'));
   assert.equal(upstreamSkillCommands.length, 0, 'Archived upstream originals must not register commands');

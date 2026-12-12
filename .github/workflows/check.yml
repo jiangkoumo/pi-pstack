@@ -40,7 +40,6 @@ jobs:
     name: pi-smoke (${{ matrix.pi }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    continue-on-error: ${{ matrix.pi == 'latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -55,7 +54,7 @@ jobs:
         run: npm ci --include=dev
       - name: Install latest Pi
         if: matrix.pi == 'latest'
-        run: npm install --no-save @earendil-works/pi-coding-agent@latest @earendil-works/pi-ai@latest
+        run: npm install --no-save @earendil-works/pi-coding-agent@latest @earendil-works/pi-ai@latest pi-subagents@latest
       - name: Pi version
         run: node -p "JSON.parse(require('fs').readFileSync('node_modules/@earendil-works/pi-coding-agent/package.json','utf8')).version"
       - name: Real Pi loads every skill and registers every command (no model calls)
@@ -64,6 +63,8 @@ jobs:
         run: |
           timeout 60s node scripts/check-pi-discovery.mjs
           timeout 60s node scripts/check-pi-commands.mjs
+      - name: Role agents register through the pi-subagents runtime event
+        run: timeout 60s node scripts/check-p3-agents.mjs
 
   verifier-sandbox:
     runs-on: macos-latest
