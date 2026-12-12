@@ -35,7 +35,7 @@
 
 | 检查 | 结果 |
 | --- | --- |
-| `node scripts/run-checks.mjs --plan test --timeout 600000` | 44/44 通过，0 失败，0 超时；耗时约 428–432 秒（`generation.test.mjs` 约 226 秒），最终头那次见 `logs/final-full.log` |
+| `node scripts/run-checks.mjs --plan test --timeout 600000` | 44/44 通过，0 失败，0 超时；435.2 秒（`generation.test.mjs` 232.2 秒），运行提交 `9dba6c8`，日志 `logs/final-full.log` |
 | `npm run check:generate` | `{"status":"passed","checked":595,"unmanaged":0}` |
 | `check-pi-discovery`（`PI_PSTACK_PI_ROOT` 指向安装的 1.10.0） | 58 个 skill commands，0 条 diagnostics |
 | `check-pi-commands` | 58 条命令，0 次 model request |
@@ -63,7 +63,7 @@
 
 `scripts/check-upstream-fidelity.mjs:73` 固定 `timeout: 120000`。本机 Python 工具实测 155.7 秒，`npm run check:fidelity -- --record-overall` 在约 120 秒报 `spawnSync python3 ETIMEDOUT`；基点 `a842f7a` 的干净导出同样失败（`cards/P1-pi-110/logs/fidelity-base.log`）。同参数直跑 `tools/upstream-fidelity.py` 退出 0，`docs/fidelity.md` 不变，GitHub CI 的 `check` 作业通过。这是本机速度问题，先于本卡存在，不改超时、不改脚本。
 
-另：本机 `generation.test.mjs` 约 226 秒（本次实测 226.2 秒），超过默认 90 秒单项超时，所以全量要用 `PSTACK_CHECK_TIMEOUT_MS=300000 npm test` 或 `node scripts/run-checks.mjs --plan test --timeout 600000`。
+另：本机 `generation.test.mjs` 约 230 秒（本卡三轮 226–232 秒），超过默认 90 秒单项超时，所以全量要用 `PSTACK_CHECK_TIMEOUT_MS=300000 npm test` 或 `node scripts/run-checks.mjs --plan test --timeout 600000`。
 
 ## 复验命令
 
