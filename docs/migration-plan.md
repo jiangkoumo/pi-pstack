@@ -73,7 +73,7 @@ pi-pstack/
 └── THIRD_PARTY_NOTICES.md
 ```
 
-当前 package.json 声明 extensions、skills 以及 pi.subagents.agents: ["./agents"]，代理 frontmatter 设置 package: pstack。该发现机制已通过 pi-subagents 0.79.0 模块检查、0.90.0 真实宿主检查（`check-parallel-roles` 6/6），P3 步骤 1 已实现导出。核心技能保持独立可用；多模型与角色对接在后续步骤验收。
+P3 时用包清单发现（`pi.subagents.agents: ["./agents"]`），代理 frontmatter 设置 package: pstack；该发现机制通过 pi-subagents 0.79.0 模块检查，P3 步骤 1 已实现导出。当前 `package.json` 的 `pi` 只声明 extensions/skills，没有 `subagents.agents`：生产入口在 `session_start`/`session_tree` 调用 `refreshRoles`，由角色控制器向 `pi-subagents:runtime-agent-register:v1` 注册角色。pi-subagents 0.90.0 仍支持包清单声明与该事件；`check-parallel-roles` 用 inline controller factory（`entryWiring: inline controller factory; production index not wired`），不接生产入口，证明真实子代理运行与事件契约，而不是包清单发现。核心技能保持独立可用；多模型与角色对接在后续步骤验收。
 
 Pi 提供的宿主包按官方文档声明为 peerDependencies，不打进运行时 dependencies。其他依赖只在实际引用时添加。
 
@@ -151,7 +151,7 @@ P2 已通过 before_agent_start 更新单个系统区块，通过 appendEntry �
 ## P3：多代理与多模型
 
 - [x] 核实 pi-subagents（当前实测 0.90.0；P3 当时为 0.79.0，历史模块探针基线 0.78.0）的包清单发现、命名空间、覆盖、工具/上下文字段及公开注册接口；隔离模块检查通过。
-- [x] P2.5 通过后，将 poteto-agent 和 comment-sicko 纳入适配层和生成清单，通过 pi.subagents.agents 发现；核心技能保持可独立使用。
+- [x] P2.5 通过后，将 poteto-agent 和 comment-sicko 纳入适配层和生成清单，通过 pi.subagents.agents 发现；核心技能保持可独立使用。（P3 历史；当前生产入口为运行时事件注册，见「预期包结构」。）
 - [x] 先迁移一个多模型只读审阅流程，再迁移写代码的委派流程；接通 P2 角色配置，模型不可用时明确失败，不静默回退到会话模型。（只读多模型审阅已完成双模型实测闭环，26 条意见逐条核实；写代码委派已实现父代理 handoff + 机械 gate，并用真实 host/fixture 模型跑通 writer→reviewer→gate 的正反向流程。reviewer 不是自动启动，gate 为父代理侧约束，见 validation-p3-writer.md）
 - [x] 用实际只读 allowlist 约束 reviewer，核实间接工具能力；尝试写入普通、忽略及未跟踪文件均应被拒绝，不能仅以提示词和 git status 证明只读。（前台+后台 detached runner 均已验证，见 validation-p3-background.md）
 - [x] 保持一个 cwd/worktree 只有一个 writer，并隔离并发写入。（managed worktree 隔离及未隔离同 cwd 对比实测已完成，见 validation-p3-worktrees.md）

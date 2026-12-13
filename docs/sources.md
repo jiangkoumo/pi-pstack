@@ -104,7 +104,7 @@ U36 同步时曾将 `upstream/pstack/**` 的 535 个归档文件统一固定到 
 
 [Pi 官方仓库](https://github.com/earendil-works/pi) 中的在线文档会随主线变化，后续开发应先读实际安装版本的文档、类型声明和对应示例。Pi 1.10.0 已通过本项目运行时验收（全量 44/44），见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。
 
-Pi 核心不自动加载任意 agents/ 目录；已核实 pi-subagents 0.78.0 通过 package.json 的 pi.subagents.agents 或顶层 pi-subagents.agents 读取代理目录。隔离模块检查验证了发现、覆盖、trust 与注册行为；本批 P3 按当时实际安装的 0.79.0 复验了包发现与字段解析。当前安装的 0.90.0（peer `>=0.90.0 <0.91.0`）仍通过同样两种声明发现代理，其 `docs/agents.md` 与 `docs/extension-api.md` 已按安装版本复核；0.78.0 / 0.79.2 的模块探针结果保留为历史记录。具体决定及检查边界见 [接入决策](integration-decisions.md)。
+Pi 核心不自动加载任意 agents/ 目录；已核实 pi-subagents 0.78.0 通过 package.json 的 pi.subagents.agents 或顶层 pi-subagents.agents 读取代理目录。隔离模块检查验证了发现、覆盖、trust 与注册行为；本批 P3 按当时实际安装的 0.79.0 复验了包发现与字段解析。当前安装的 0.90.0（peer `>=0.90.0 <0.91.0`）仍通过同样两种声明发现代理，其 `docs/agents.md` 与 `docs/extension-api.md` 已按安装版本复核；0.78.0 / 0.79.2 的模块探针结果保留为历史记录。本项目当前生产入口使用运行时事件注册，未在 package.json 声明 agents；包清单发现是 P3 的历史路径。具体决定及检查边界见 [接入决策](integration-decisions.md)。
 
 本机 pi-subagents 证据路径（安装目录 `node_modules/pi-subagents/`，版本 0.90.0）：package.json、docs/agents.md、docs/extension-api.md、docs/models.md、src/agents/agents.js、src/api/agents.d.ts、src/agents/runtime-agent-events.js、src/agents/runtime-agent-registry.js。清单机制在 0.78.0 已核实，当前安装版本为 0.90.0；扫描接口及字段按这些已安装文件核实。
 
