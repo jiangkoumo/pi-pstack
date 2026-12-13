@@ -2,12 +2,12 @@
 
 ## 结论
 
-宿主基线 Pi 1.10.0 / pi-ai 1.10.0 / pi-subagents 0.90.0 成立：三件套按锁文件实际安装，全量检查在最终头上通过，文档已更新到同一基线。包版本仍是 0.4.1，本次只准备 0.4.2 的变更入口，不 bump 版本、不打 tag、不发布。
+宿主基线 Pi 1.10.0 / pi-ai 1.10.0 / pi-subagents 0.90.0 成立：三件套按锁文件实际安装，全量检查在 `9dba6c8` 上 44/44 通过，文档已更新到同一基线。`9dba6c8..fa9171e` 只改文档（`docs/development.md` 一行耗时、本记录两处数字）：`docs/development.md | 2 +-`、`docs/validation-pi-110-pi-subagents-090.md | 4 ++--`，2 files changed, 3 insertions(+), 3 deletions(-)；代码、测试、生成资源未变。包版本仍是 0.4.1，本次只准备 0.4.2 的变更入口，不 bump 版本、不打 tag、不发布。
 
 ## 基线与范围
 
 - P1 最终头：`c383f7cf87fa77b6c7c2ae93ad401dccad308f40`（分支 `wf/p1-pi-110`，基点 `a842f7ae9b491ce4e3a001ccfd2f3dde833f3191`）；P1 报告在 `/data/work/pi-pstack-workflow/cards/P1-pi-110/REPORT-fix-r1.md`，日志在 `/data/work/pi-pstack-workflow/cards/P1-pi-110/logs/`。
-- 本卡分支：`wf/p2-docs-042`，从 P1 最终头拉出，最终头见下方提交记录与本卡报告。
+- 本卡分支：`wf/p2-docs-042`，从 P1 最终头拉出。提交：`9da68ad` 是八份文档的内容提交；`048f672`、`9dba6c8`、`fa9171e` 是记录修正，只改本记录和 `docs/development.md` 的耗时数字（`9dba6c8..fa9171e` 的 diff 见上节）。本记录自身还有一处修订单独提交，最终头 SHA 见本卡报告。
 - 范围：只更新 README、`docs/sources.md`、`docs/port-status.md`、`docs/migration-plan.md`、`docs/integration-decisions.md`、`docs/development.md`、`CHANGELOG.md`，并新增本记录；不改代码、依赖、锁文件与 CI。
 - 日期：2026-12-12（UTC）。
 
