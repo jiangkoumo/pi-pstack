@@ -1,8 +1,25 @@
 # 开发、测试与发布
 
+## 宿主基线
+
+Node 门槛为 `>=22.19.0`。开发依赖是 `@earendil-works/pi-ai` 1.10.0、`@earendil-works/pi-coding-agent` 1.10.0、`pi-subagents` 0.90.0（`package.json` 分别声明 `^1.10.0`、`^1.10.0`、`0.90.0`），peer 要求 `pi-subagents >=0.90.0 <0.91.0`。`npm ci` 按当前锁文件实际装出 1.10.0 / 1.10.0 / 0.90.0。验收记录见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。
+
 ## 本地开发
 
 从源码运行测试或二次开发时，执行 `npm ci --include=dev && npm test`。显式包含开发依赖可以覆盖本机的 `NODE_ENV=production` 或 npm `omit=dev` 设置；改依赖时执行 `npm install --include=dev` 并提交更新后的锁文件。
+
+本机跑全量要放宽单项超时：`generation.test.mjs` 约 230 秒（本机 226–232 秒），超过默认 90 秒。用 `PSTACK_CHECK_TIMEOUT_MS=300000 npm test`，或 `node scripts/run-checks.mjs --plan test --timeout 600000`。
+
+## CI
+
+`.github/workflows/check.yml` 有两个与本包门禁相关的作业：
+
+- `check`（Node 22 / 24 matrix）：`npm ci --include=dev` 后跑 `npm test`、`npm run check:generate`、`npm run check:fidelity -- --record-overall`。
+- `pi-smoke`（`pinned` / `latest` 两条腿）：`latest` 额外安装 `@earendil-works/pi-coding-agent@latest`、`@earendil-works/pi-ai@latest`、`pi-subagents@latest`；两条腿都跑 `check-pi-discovery`、`check-pi-commands`、`check-p3-agents`、`check-parallel-roles`，没有 `continue-on-error`。
+
+仓库 main 没有分支保护或 rulesets，因此这些检查只是工作流作业层面的必过条件，不是 GitHub required status check。
+
+`npm run check:fidelity -- --record-overall` 在本机约 120 秒触发包装脚本的 120 秒超时（`spawnSync python3 ETIMEDOUT`），基点上同样失败；同参数直跑 `tools/upstream-fidelity.py` 通过，GitHub CI 的 `check` 作业也通过。这是本机速度问题，原因与现状见 [验收记录](validation-pi-110-pi-subagents-090.md)。
 
 ## 质量门禁
 

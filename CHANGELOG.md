@@ -2,6 +2,13 @@
 
 Changes to the Pi adaptation are recorded here. Upstream pstack remains pinned to the revision documented in [sources](docs/sources.md).
 
+## Unreleased
+
+- Raise the host baseline to Pi `1.10.0`, `@earendil-works/pi-ai` `1.10.0`, and `pi-subagents` `0.90.0`; the peer range becomes `>=0.90.0 <0.91.0` and Node stays at `>=22.19.0`.
+- Create the parent directory before the `p2-runtime` fixture writes a legacy `*.pstack-mode.json`, because Pi 1.8 and later create the session directory lazily on the first session write. Product code is unchanged.
+- Make the `pi-smoke` latest leg fail hard instead of tolerating errors: install `pi-subagents@latest`, and run `check-p3-agents` and `check-parallel-roles` on both matrix legs.
+- Update the documented host baseline to Pi `1.10.0` / `pi-subagents` `0.90.0`, record upstream main at `c6a1d764` with an unchanged pstack subtree, add [the Pi 1.10.0 / pi-subagents 0.90.0 validation record](docs/validation-pi-110-pi-subagents-090.md), and record the 44/44 full check.
+
 ## 0.4.1
 
 - Sync the unified upstream snapshot from `0.15.48` (`9e278fe4`) to `0.15.51` (`aa9d1dfe`): archive `605` files, re-pin the source lists, and update the LF-normalized sha256 manifest to `1101` verbatim files. Record per-task results in [the 0.15.51 validation record](docs/validation-upstream-01551.md).

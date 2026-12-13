@@ -22,7 +22,7 @@ X 正文不是上游代码的完整规格；该链接中的统计数据不影响
 | 许可 | MIT，Copyright (c) 2026 Lauren Tan |
 | 目录统计 | 64 个技能入口（含 3 个 Benny 入口与 worker.md）、22 个 poteto-mode playbook、2 个代理定义 |
 
-[完整目录清单](upstream-inventory.json) 来源于固定提交 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` 的 git tree（共 88 条 mapped entry）。上游 main 在 `0.15.51` 之后还有 `ab87fbc2`，其 pstack 子树与 `aa9d1dfe` 完全相同，因此仍以 `aa9d1dfe` 作为源码基线。统计仅说明文件数量，不能证明所有文件已完成兼容性审计。
+[完整目录清单](upstream-inventory.json) 来源于固定提交 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` 的 git tree（共 88 条 mapped entry）。上游 main 已推进到 `c6a1d764ee9eb0308ee099e17c04e566c76128b9`（2026-12-12T01:00:27Z，Merge PR #1512），其 pstack 子树哈希为 `defc4895e1ba72b7192d051a9560ee9d0c6ad363`，与 `aa9d1dfe` 相同；`aa9d1dfe...c6a1d764` 的 compare 中 pstack 文件数为 0，`pstack/plugin.json` 仍为 `0.15.51`。因此源码基线仍是 `aa9d1dfe` / `0.15.51`，本次不重钉。统计仅说明文件数量，不能证明所有文件已完成兼容性审计。
 
 ## 0.15.51 统一同步
 
@@ -89,9 +89,11 @@ U36 同步时曾将 `upstream/pstack/**` 的 535 个归档文件统一固定到 
 
 ## Pi 能力依据
 
-本机实际参考文档根目录：
+本机实际参考文档根目录（当前 npm 安装，1.10.0）：
 
-`/Users/jiangkoumo/.pi/agent/install/releases/1.2.0/node_modules/@earendil-works/pi-coding-agent/`
+`node_modules/@earendil-works/pi-coding-agent/`
+
+初次建档参考的是 Pi 1.2.0 的安装目录；当前结论按上面 1.10.0 的安装重新核对。
 
 | 文档 | 已核实的能力 |
 | --- | --- |
@@ -100,11 +102,11 @@ U36 同步时曾将 `upstream/pstack/**` 的 535 个归档文件统一固定到 
 | docs/extensions.md | registerCommand、before_agent_start、appendEntry、session_start/shutdown 等集成点 |
 | README.md | 扩展定位及子代理需要额外集成的产品背景 |
 
-[Pi 官方仓库](https://github.com/earendil-works/pi) 中的在线文档会随主线变化，后续开发应先读实际安装版本的文档、类型声明和对应示例。Pi 1.2.0 尚未经过本项目运行时验收。
+[Pi 官方仓库](https://github.com/earendil-works/pi) 中的在线文档会随主线变化，后续开发应先读实际安装版本的文档、类型声明和对应示例。Pi 1.10.0 已通过本项目运行时验收（全量 44/44），见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。
 
-Pi 核心不自动加载任意 agents/ 目录；已核实 pi-subagents 0.78.0 通过 package.json 的 pi.subagents.agents 或顶层 pi-subagents.agents 读取代理目录。隔离模块检查验证了发现、覆盖、trust 与注册行为；本批 P3 进一步按实际安装的 0.79.0 复验了包发现与字段解析。具体决定及检查边界见 [接入决策](integration-decisions.md)。
+Pi 核心不自动加载任意 agents/ 目录；已核实 pi-subagents 0.78.0 通过 package.json 的 pi.subagents.agents 或顶层 pi-subagents.agents 读取代理目录。隔离模块检查验证了发现、覆盖、trust 与注册行为；本批 P3 按当时实际安装的 0.79.0 复验了包发现与字段解析。当前安装的 0.90.0（peer `>=0.90.0 <0.91.0`）仍通过同样两种声明发现代理，其 `docs/agents.md` 与 `docs/extension-api.md` 已按安装版本复核；0.78.0 / 0.79.2 的模块探针结果保留为历史记录。本项目当前生产入口使用运行时事件注册，未在 package.json 声明 agents；包清单发现是 P3 的历史路径。具体决定及检查边界见 [接入决策](integration-decisions.md)。
 
-本机 pi-subagents 证据路径（根目录为 /Users/jiangkoumo/.pi/agent/npm/node_modules/pi-subagents/）：package.json、docs/agents.md、docs/models.md、src/agents/agents.js、src/api/agents.d.ts、src/agents/runtime-agent-events.js、src/agents/runtime-agent-registry.js。清单机制在 0.78.0 已核实，当前安装版本升级为 0.79.0；扫描接口及字段按这些已安装文件核实。
+本机 pi-subagents 证据路径（安装目录 `node_modules/pi-subagents/`，版本 0.90.0）：package.json、docs/agents.md、docs/extension-api.md、docs/models.md、src/agents/agents.js、src/api/agents.d.ts、src/agents/runtime-agent-events.js、src/agents/runtime-agent-registry.js。清单机制在 0.78.0 已核实，当前安装版本为 0.90.0；扫描接口及字段按这些已安装文件核实。
 
 外部技能来源位于同一固定提交的 cursor-team-kit/skills/deslop、control-cli、control-ui；均为公开 Markdown 方法，许可见 cursor-team-kit/LICENSE。已保留 Cursor 的 MIT 版权声明。Cursor 内置 create-skill 未作为可导入源码发现，采用独立编写 Pi 流程的方案。
 

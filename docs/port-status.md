@@ -1,6 +1,6 @@
 # 首批移植记录
 
-本批实现 P1 的单代理子集，后经 P2–P5 及多次上游同步迭代。当前上游统一固定为 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`，pstack `0.15.51`（最初 P1 基线为 `f713f142`，pstack `0.15.25`）。技能来源作者 Lauren Tan，MIT 声明在 [上游许可](../LICENSES/pstack.txt)。
+本批实现 P1 的单代理子集，后经 P2–P5 及多次上游同步迭代。当前上游统一固定为 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`，pstack `0.15.51`（最初 P1 基线为 `f713f142`，pstack `0.15.25`）。当前宿主基线为 Pi 1.10.0 / pi-subagents 0.90.0（peer `>=0.90.0 <0.91.0`），验收记录见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](validation-pi-110-pi-subagents-090.md)。技能来源作者 Lauren Tan，MIT 声明在 [上游许可](../LICENSES/pstack.txt)。
 
 ## 本批范围
 
@@ -48,7 +48,7 @@ pi -e /absolute/path/to/pi-pstack
 
 可用入口为 /skill:poteto-mode <任务> 和 /skill:correct <范围>。叶子技能保持显式调用，主技能通过 read 按需读取。P2 现已提供 /poteto on/off/status 与 /setup-pstack，详见 [P2 契约与验收](validation-p2.md)。
 
-检查：npm run check（缺 pi-subagents 时两个模块探针显式报告 skipped，不算 P3 验收通过）；严格 P3 检查为 npm run check:p3，需要实际 Pi 与 pi-subagents，缺依赖时报错。需要实际安装的 Pi 1.3.0 时设置 PI_PSTACK_PI_ROOT=<Pi npm 包绝对路径>，再运行 npm run check:pi 与 npm run check:pi:commands。前者用 Pi 的 loadSkills 检查发现与诊断，后者在临时 agent 目录用真实 Pi 进程读取 /skill 命令且不写全局配置。不从 npm 安装宿主副本。
+检查：npm run check（缺 pi-subagents 时两个模块探针显式报告 skipped，不算 P3 验收通过）；严格 P3 检查为 npm run check:p3，需要实际 Pi 与 pi-subagents，缺依赖时报错。需要实际安装的 Pi 1.10.0 时设置 PI_PSTACK_PI_ROOT=<Pi npm 包绝对路径>，再运行 npm run check:pi 与 npm run check:pi:commands。前者用 Pi 的 loadSkills 检查发现与诊断，后者在临时 agent 目录用真实 Pi 进程读取 /skill 命令且不写全局配置。不从 npm 安装宿主副本。
 
 行为样例与证据见 [P1 验收](validation-p1.md)。加载成功、静态检查和人工执行样例分别记录，不互相替代。
 

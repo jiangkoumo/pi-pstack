@@ -24,9 +24,11 @@ pstack 是一套工程方法：24 条工程原则、22 个工作流程（调查�
 ```bash
 pi install npm:@jiangkoumo/pi-pstack
 
-# 可选：多代理审阅和委派需要它（0.79.x）
+# 可选：多代理审阅和委派需要它（0.90.x，0.4.2 起）
 pi install npm:pi-subagents
 ```
+
+本仓库 main / 待发布 0.4.2 的基线是 Pi 1.10.0、pi-subagents 0.90.x（peer `>=0.90.0 <0.91.0`）。npm 上当前的 0.4.1 仍声明 `>=0.79.0 <0.80.0`，0.4.2 发布后按上面的安装命令才会得到 0.90.x 的组合；验收记录见 [Pi 1.10.0 / pi-subagents 0.90.0 验收](docs/validation-pi-110-pi-subagents-090.md)。
 
 装完重启 Pi。没装 `pi-subagents` 时，单代理功能全部可用；需要独立审阅的流程会降级为自审，并明确标注 `BLOCKED: independent review`，不会冒充独立审查。
 
@@ -58,7 +60,7 @@ pi install npm:pi-subagents
 /skill:create-formal-verification-skill "queue concurrency invariants"
 ```
 
-`/poteto-mode` 是兼容别名，在 0.3.x 和 0.4.x 保留，每次执行先提示弃用，将在 0.5.0 移除。Pi 1.4 的公开命令 API 不支持隐藏补全，因此旧入口仍可见，描述以 `[已弃用]` 开头。技能入口继续使用 `/skill:poteto-mode`；原有模式状态无需迁移。
+`/poteto-mode` 是兼容别名，在 0.3.x 和 0.4.x 保留，每次执行先提示弃用，将在 0.5.0 移除。Pi 1.10 的公开命令 API 不支持隐藏补全，因此旧入口仍可见，描述以 `[已弃用]` 开头。技能入口继续使用 `/skill:poteto-mode`；原有模式状态无需迁移。
 
 几点说明：
 
