@@ -2,7 +2,7 @@
 
 Changes to the Pi adaptation are recorded here. Upstream pstack remains pinned to the revision documented in [sources](docs/sources.md).
 
-## Unreleased
+## 0.4.2
 
 - Raise the host baseline to Pi `1.10.0`, `@earendil-works/pi-ai` `1.10.0`, and `pi-subagents` `0.90.0`; the peer range becomes `>=0.90.0 <0.91.0` and Node stays at `>=22.19.0`.
 - Create the parent directory before the `p2-runtime` fixture writes a legacy `*.pstack-mode.json`, because Pi 1.8 and later create the session directory lazily on the first session write. Product code is unchanged.
